@@ -1,0 +1,27 @@
+<svg width="1400" height="1100" viewBox="0 0 1400 1100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="1100" rx="60" fill="#071018"/>
+  <rect x="56" y="56" width="1288" height="988" rx="34" stroke="#8DDDFF" stroke-opacity="0.2"/>
+  <circle cx="1128" cy="270" r="170" fill="url(#paint0_radial)" fill-opacity="0.9"/>
+  <circle cx="310" cy="264" r="124" fill="#23313D"/>
+  <rect x="164" y="160" width="504" height="760" rx="32" fill="#0B1824"/>
+  <rect x="704" y="160" width="520" height="760" rx="32" fill="#0B1824"/>
+  <rect x="206" y="220" width="170" height="18" rx="9" fill="#8DDDFF"/>
+  <rect x="206" y="254" width="290" height="12" rx="6" fill="#45667C"/>
+  <rect x="206" y="338" width="420" height="522" rx="26" fill="#0E2233"/>
+  <rect x="764" y="222" width="160" height="18" rx="9" fill="#F6C693"/>
+  <rect x="764" y="258" width="246" height="12" rx="6" fill="#45667C"/>
+  <circle cx="966" cy="492" r="148" stroke="#8DDDFF" stroke-width="2" stroke-dasharray="12 12"/>
+  <circle cx="966" cy="492" r="92" fill="#0F2131"/>
+  <path d="M892 492H1040" stroke="#8DDDFF" stroke-width="12" stroke-linecap="round"/>
+  <path d="M966 418V566" stroke="#F6C693" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="966" cy="492" r="28" fill="#8DDDFF"/>
+  <rect x="760" y="720" width="420" height="88" rx="22" fill="#10283B"/>
+  <text x="164" y="968" fill="#F1F7FB" font-family="Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2">AI WORKSPACE</text>
+  <text x="164" y="1024" fill="#91AFC4" font-family="Arial, sans-serif" font-size="28" letter-spacing="4">SALES INTELLIGENCE / GUIDED STATES / MOTION SYSTEMS</text>
+  <defs>
+    <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1128 270) rotate(90) scale(170)">
+      <stop stop-color="#F6C693"/>
+      <stop offset="1" stop-color="#071018" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

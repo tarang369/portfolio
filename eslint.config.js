@@ -29,6 +29,7 @@ export default [
       ...react.configs.recommended.rules,
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
+      'react/no-unknown-property': 'off',
       'react/jsx-no-target-blank': 'off',
       'react/prop-types': 'off',
     },

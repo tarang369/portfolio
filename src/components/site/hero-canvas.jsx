@@ -5,93 +5,92 @@ import { useMemo, useRef } from "react";
 import { Float, PerspectiveCamera } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 
-function OrbitalCluster() {
-  const clusterRef = useRef(null);
-  const coreRef = useRef(null);
+function Monolith() {
+  const groupRef = useRef(null);
   const shellRef = useRef(null);
+  const coreRef = useRef(null);
 
-  const particles = useMemo(
+  const shards = useMemo(
     () =>
-      Array.from({ length: 16 }, (_, index) => {
-        const angle = (index / 16) * Math.PI * 2;
-        const radius = 1.9 + (index % 3) * 0.24;
+      Array.from({ length: 18 }, (_, index) => {
+        const angle = (index / 18) * Math.PI * 2;
+        const radius = 2.15 + (index % 4) * 0.15;
 
         return {
           position: [
             Math.cos(angle) * radius,
-            Math.sin(angle * 1.35) * 1.1,
-            Math.sin(angle) * 1.3,
+            Math.sin(angle * 1.2) * 1.28,
+            Math.sin(angle) * 1.45,
           ],
-          scale: 0.045 + (index % 4) * 0.018,
+          scale: [0.08, 0.18 + (index % 3) * 0.06, 0.08],
+          color: index % 5 === 0 ? "#d0d5db" : "#8f7656",
         };
       }),
     []
   );
 
   useFrame((state, delta) => {
-    if (!clusterRef.current || !coreRef.current || !shellRef.current) {
+    if (!groupRef.current || !shellRef.current || !coreRef.current) {
       return;
     }
 
-    clusterRef.current.rotation.y += delta * 0.18;
-    clusterRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.24) * 0.12;
-    coreRef.current.rotation.x += delta * 0.2;
-    coreRef.current.rotation.y -= delta * 0.28;
-    shellRef.current.rotation.z += delta * 0.12;
+    groupRef.current.rotation.y += delta * 0.14;
+    groupRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.22) * 0.08;
+    shellRef.current.rotation.z -= delta * 0.08;
+    coreRef.current.rotation.y += delta * 0.18;
   });
 
   return (
-    <group ref={clusterRef}>
-      <Float floatIntensity={0.8} rotationIntensity={0.5} speed={1.4}>
-        <mesh ref={shellRef}>
-          <icosahedronGeometry args={[1.55, 1]} />
+    <group ref={groupRef}>
+      <Float floatIntensity={0.6} rotationIntensity={0.4} speed={1.2}>
+        <mesh ref={shellRef} rotation={[0.48, 0.2, 0.1]}>
+          <icosahedronGeometry args={[1.88, 1]} />
           <meshStandardMaterial
-            color="#8ed6ff"
-            emissive="#16344b"
-            emissiveIntensity={1}
-            metalness={0.35}
-            roughness={0.18}
+            color="#d7dbe0"
+            emissive="#0a0c0e"
+            emissiveIntensity={0.2}
+            metalness={0.96}
+            opacity={0.2}
+            roughness={0.12}
             transparent
-            opacity={0.18}
             wireframe
           />
         </mesh>
       </Float>
 
       <mesh ref={coreRef}>
-        <icosahedronGeometry args={[0.95, 3]} />
+        <octahedronGeometry args={[1.12, 0]} />
         <meshPhysicalMaterial
           clearcoat={1}
-          clearcoatRoughness={0.1}
-          color="#87dbff"
-          emissive="#102131"
-          emissiveIntensity={0.65}
-          metalness={0.3}
-          roughness={0.24}
-          transparent
-          opacity={0.88}
+          clearcoatRoughness={0.06}
+          color="#090a0c"
+          emissive="#050607"
+          emissiveIntensity={0.3}
+          metalness={0.92}
+          reflectivity={0.95}
+          roughness={0.08}
         />
       </mesh>
 
-      <mesh rotation={[1.1, 0.24, 0.18]}>
-        <torusGeometry args={[1.9, 0.04, 22, 120]} />
-        <meshStandardMaterial color="#f7d9a6" emissive="#5d4122" emissiveIntensity={0.55} />
+      <mesh rotation={[1.12, 0.4, 0.4]}>
+        <torusGeometry args={[2.02, 0.03, 18, 120]} />
+        <meshStandardMaterial color="#d5d9de" emissive="#181c20" emissiveIntensity={0.2} metalness={1} roughness={0.08} />
       </mesh>
 
-      <mesh rotation={[0.4, 1.12, 0.8]}>
-        <torusGeometry args={[2.2, 0.025, 18, 120]} />
-        <meshStandardMaterial color="#7acfff" emissive="#163f61" emissiveIntensity={0.85} />
+      <mesh rotation={[0.52, 1.4, 0.82]}>
+        <torusGeometry args={[2.34, 0.02, 18, 120]} />
+        <meshStandardMaterial color="#6a5642" emissive="#1a120d" emissiveIntensity={0.18} metalness={0.9} roughness={0.1} />
       </mesh>
 
-      {particles.map((particle, index) => (
-        <mesh key={index} position={particle.position} scale={particle.scale}>
-          <sphereGeometry args={[1, 16, 16]} />
+      {shards.map((shard, index) => (
+        <mesh key={index} position={shard.position} scale={shard.scale}>
+          <boxGeometry args={[1, 1, 1]} />
           <meshStandardMaterial
-            color={index % 5 === 0 ? "#ffd4a8" : "#b8f2ff"}
-            emissive={index % 5 === 0 ? "#5c311c" : "#17384f"}
-            emissiveIntensity={0.95}
-            metalness={0.25}
-            roughness={0.22}
+            color={shard.color}
+            emissive={shard.color === "#d0d5db" ? "#161a1e" : "#1a140f"}
+            emissiveIntensity={0.18}
+            metalness={0.88}
+            roughness={0.16}
           />
         </mesh>
       ))}
@@ -103,13 +102,13 @@ export default function HeroCanvas() {
   return (
     <div className="hero-canvas">
       <Canvas dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
-        <PerspectiveCamera makeDefault fov={30} position={[0, 0.2, 6.2]} />
+        <PerspectiveCamera makeDefault fov={30} position={[0, 0.15, 6.8]} />
         <color attach="background" args={["#000000"]} />
-        <ambientLight intensity={0.85} />
-        <pointLight color="#7bd7ff" intensity={12} position={[4, 3, 4]} />
-        <pointLight color="#ffcc8e" intensity={8} position={[-4, -2, 3]} />
-        <spotLight angle={0.45} color="#84ddff" intensity={22} penumbra={1} position={[0, 6, 7]} />
-        <OrbitalCluster />
+        <ambientLight intensity={0.4} />
+        <pointLight color="#dce2e8" intensity={10} position={[4, 4, 4]} />
+        <pointLight color="#6a5642" intensity={6} position={[-4, -3, 4]} />
+        <spotLight angle={0.38} color="#ffffff" intensity={20} penumbra={1} position={[0, 7, 8]} />
+        <Monolith />
       </Canvas>
     </div>
   );

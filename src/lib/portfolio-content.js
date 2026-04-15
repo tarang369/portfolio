@@ -3,12 +3,12 @@ export const portfolioContent = {
     name: "Tarang Jain",
     role: "Product Engineer",
     location: "India / Remote",
-    availability: "Open to product-driven teams and agency-grade builds",
+    availability: "Available for products that need sharper execution",
   },
   navigation: [
     {
-      href: "#about",
-      label: "About",
+      href: "#identity",
+      label: "Identity",
     },
     {
       href: "#capabilities",
@@ -19,12 +19,8 @@ export const portfolioContent = {
       label: "Work",
     },
     {
-      href: "#experience",
-      label: "Experience",
-    },
-    {
-      href: "#testimonials",
-      label: "Testimonials",
+      href: "#proof",
+      label: "Proof",
     },
     {
       href: "#connect",
@@ -32,243 +28,265 @@ export const portfolioContent = {
     },
   ],
   hero: {
-    eyebrow: "Product Engineer",
-    headline: "I turn business intent into digital products with momentum.",
-    summary:
-      "I work across product thinking, interface systems, motion, and delivery so teams can move from ambiguity to something sharp, usable, and commercially real.",
-    primaryCta: {
-      label: "See Selected Work",
+    eyebrow: "Product Engineer / Scroll Story",
+    headline: "I build products when the path is still unclear.",
+    support:
+      "I turn business intent into operating software, premium interfaces, and systems that help teams move with more conviction.",
+    ctaPrimary: {
+      label: "Enter The Work",
       href: "#work",
     },
-    secondaryCta: {
+    ctaSecondary: {
       label: "Open Resume",
     },
-    proofPoints: [
+    stats: [
       {
         value: "0->1",
-        label: "Product shaping through launch",
+        label: "Products shaped through launch pressure",
       },
       {
         value: "Fast",
-        label: "Clarity under moving requirements",
+        label: "Decisions clarified before delivery drifts",
       },
       {
         value: "Sharp",
-        label: "Execution with design sensitivity",
+        label: "Execution with design and product judgment",
       },
     ],
-    visualNote:
-      "Built for businesses that need speed, clarity, and interfaces people remember.",
+    filmStrip: [
+      "Business intent into product surfaces",
+      "Ambiguity into operating clarity",
+      "Design-sensitive engineering",
+      "Motion with authority",
+      "Built to move teams forward",
+    ],
+    sideNote: "Black-led. High contrast. Built like a statement, not a template.",
   },
-  proofStrip: [
-    "Product systems",
-    "Business-first execution",
-    "Motion with restraint",
-    "Clarity under ambiguity",
-    "Design-sensitive engineering",
-    "Shipping with intent",
+  storyChapters: [
+    {
+      eyebrow: "Identity",
+      headline: "I do not wait for perfect requirements.",
+      body:
+        "I like the messy stage where the brief is still forming, the tradeoffs are still blurry, and the team needs someone who can make the product more real with every pass.",
+    },
+    {
+      eyebrow: "Positioning",
+      headline: "I care about traction, not just implementation.",
+      body:
+        "The code matters. The interface matters. But what matters most is whether the product becomes easier to understand, easier to trust, and easier to move forward with.",
+    },
+    {
+      eyebrow: "Operating Style",
+      headline: "Product engineer means I shape, decide, and build.",
+      body:
+        "I pressure-test ideas, structure the experience, align the details, and ship the work without hiding behind process or waiting for someone else to create clarity first.",
+    },
+    {
+      eyebrow: "Bias",
+      headline: "I build with direction.",
+      body:
+        "Strong products need sharp hierarchy, confident motion, and decisions that feel intentional. I want the work to feel authored, not assembled.",
+    },
   ],
-  about: {
-    eyebrow: "About",
-    title: "More product ownership. Less ticket taking.",
-    paragraphs: [
-      "I work like a product engineer, not a feature factory. I take rough business intent, pressure-test it, shape the experience, and build the thing teams actually need.",
-      "My best work happens where ambiguity is high and momentum matters. I like turning scattered inputs into crisp flows, scalable systems, and decisions that keep a product moving forward.",
-    ],
-    principles: [
-      {
-        title: "Own the outcome",
-        detail: "I care about traction, clarity, and product quality, not just code shipped to production.",
-      },
-      {
-        title: "Design with intent",
-        detail: "Motion, hierarchy, and layout should drive understanding, not decorate the interface.",
-      },
-      {
-        title: "Figure it out",
-        detail: "I'm comfortable inside uncertainty and useful when the path is still being defined.",
-      },
-    ],
-  },
-  capabilities: {
-    eyebrow: "Capabilities",
-    title: "I build the product surface, the system behind it, and the confidence to ship it.",
-    description:
-      "The stack matters, but the value is in how it gets used to create faster decisions, better flows, and cleaner delivery.",
-    groups: [
-      {
-        title: "Product Thinking",
-        summary:
-          "Translating business goals into flows, priorities, and interaction models that make sense before engineering starts scaling them.",
-        tools: ["Discovery framing", "User journeys", "Feature shaping", "Success metrics"],
-      },
-      {
-        title: "Frontend Systems",
-        summary:
-          "Crafting premium interfaces with reusable foundations, reliable states, and enough rigor for products that are expected to grow.",
-        tools: ["Next.js", "React", "Design systems", "Performance tuning"],
-      },
-      {
-        title: "Motion + Interaction",
-        summary:
-          "Using animation to direct attention, add confidence, and make digital products feel composed rather than assembled.",
-        tools: ["GSAP", "Framer Motion", "Three.js", "Scroll choreography"],
-      },
-      {
-        title: "AI-Accelerated Delivery",
-        summary:
-          "Reducing iteration time with smart workflows while keeping product thinking, code quality, and polish firmly human-led.",
-        tools: ["Agent workflows", "Rapid prototyping", "System prompts", "Implementation acceleration"],
-      },
-    ],
-  },
-  caseStudies: {
-    eyebrow: "Featured Work",
-    title: "Selected product stories built for velocity, clarity, and business pressure.",
-    description:
-      "These are structured as premium placeholders for now, but the storytelling pattern is production-ready and can be swapped with real project details later.",
-    items: [
-      {
-        category: "B2B SaaS Platform",
-        title: "Command Center for Revenue Operations",
-        summary:
-          "Unified fragmented approvals, reporting, and action loops into one operational workspace for a fast-moving commercial team.",
-        challenge:
-          "The business had visibility gaps, duplicated work, and too many disconnected tools slowing execution down.",
-        intervention:
-          "Mapped the operating model, restructured the interface around decision moments, and shipped a responsive dashboard system with stronger information hierarchy.",
-        outcome: [
-          "42% faster handoff time",
-          "3 disconnected workflows merged",
-          "Launch-ready in 8 weeks",
-        ],
-        stack: ["Next.js", "TypeScript", "Design systems", "Analytics"],
-        poster: "/project-command.svg",
-        posterAlt: "Abstract poster for revenue operations command center project",
-      },
-      {
-        category: "Applied AI Workspace",
-        title: "Sales Intelligence Copilot",
-        summary:
-          "Designed a calmer AI workspace that turns research, prompts, and response review into one guided operator flow.",
-        challenge:
-          "The original concept felt technically impressive but operationally noisy, which made adoption harder inside sales teams.",
-        intervention:
-          "Cut interface clutter, introduced guided states, and built motion cues that clarified what the system was doing and where the user should act next.",
-        outcome: [
-          "Sharper onboarding path",
-          "Higher confidence in AI output review",
-          "Reduced workflow hesitation across early testers",
-        ],
-        stack: ["Next.js", "LLM orchestration", "Motion systems", "Email workflows"],
-        poster: "/project-lattice.svg",
-        posterAlt: "Abstract poster for AI sales intelligence workspace",
-      },
-      {
-        category: "Operations Experience Layer",
-        title: "Logistics Visibility Interface",
-        summary:
-          "Reframed a dense operational surface into a cleaner control layer for teams managing movement, exceptions, and response speed.",
-        challenge:
-          "Operators had to scan too much information before they could understand what needed action right now.",
-        intervention:
-          "Rebuilt the experience around urgency, state clarity, and compact visual grouping so the interface became easier to trust under pressure.",
-        outcome: [
-          "Faster issue recognition",
-          "Cleaner state management patterns",
-          "More confident team-wide usage",
-        ],
-        stack: ["React", "Operational UI", "System architecture", "Realtime thinking"],
-        poster: "/project-pulse.svg",
-        posterAlt: "Abstract poster for logistics visibility interface",
-      },
-    ],
-  },
-  experience: {
-    eyebrow: "Recent Experience",
-    title: "Recent roles shaped around product ownership, speed, and execution quality.",
-    items: [
-      {
-        period: "2024 - Present",
-        role: "Independent Product Engineer",
-        company: "Selected client and product engagements",
-        summary:
-          "Partnering with teams that need sharper product direction, stronger interface systems, and faster movement from concept to shipped experience.",
-        highlights: [
-          "Led product shaping alongside implementation",
-          "Built premium marketing and app surfaces in Next.js",
-          "Improved design-to-code quality without slowing delivery",
-        ],
-      },
-      {
-        period: "2022 - 2024",
-        role: "Product-Focused Frontend Engineer",
-        company: "Studio and agency-style delivery",
-        summary:
-          "Worked across multiple products with a strong emphasis on interface quality, design collaboration, and translating ambiguous asks into buildable systems.",
-        highlights: [
-          "Turned rough requirements into launchable flows",
-          "Built reusable UI foundations across projects",
-          "Balanced polish with delivery pressure",
-        ],
-      },
-      {
-        period: "2020 - 2022",
-        role: "Full Stack Engineer",
-        company: "Startup and delivery environments",
-        summary:
-          "Built product features across the stack while developing a stronger instinct for business context, UX quality, and what actually helps teams move faster.",
-        highlights: [
-          "Worked end-to-end across frontend and backend",
-          "Handled changing scope without losing delivery rhythm",
-          "Built confidence in shipping under uncertainty",
-        ],
-      },
-    ],
-  },
-  testimonials: {
-    eyebrow: "Testimonials",
-    title: "The feedback is consistent: clear thinker, strong builder, dependable under pressure.",
-    items: [
-      {
-        quote:
-          "He brings product sense into engineering conversations, which changes the quality of what gets shipped.",
-        name: "Aarav Mehta",
-        role: "Product Lead, SaaS",
-      },
-      {
-        quote:
-          "Tarang is especially strong when the brief is still messy. He creates clarity, then moves fast without dropping polish.",
-        name: "Nikita Rao",
-        role: "Design Director",
-      },
-      {
-        quote:
-          "You can trust him with a high-visibility surface. The execution is thoughtful, sharp, and commercially aware.",
-        name: "Rahul Sethi",
-        role: "Founder, Product Studio",
-      },
-      {
-        quote:
-          "He does more than build screens. He improves the product thinking around them.",
-        name: "Megha Kapoor",
-        role: "Engineering Manager",
-      },
-    ],
-  },
+  capabilityBeats: [
+    {
+      label: "Product Thinking",
+      headline: "Translate business goals into surfaces people can act through.",
+      body:
+        "I shape requirements into usable flows, align interface decisions with business pressure, and keep the product moving toward an outcome instead of feature sprawl.",
+      tools: ["Discovery framing", "Flow architecture", "Feature shaping", "Priority clarity"],
+    },
+    {
+      label: "Frontend Systems",
+      headline: "Build interfaces that hold up when the product gets larger.",
+      body:
+        "I create foundations that stay fast, coherent, and reusable without sanding off the character of the product.",
+      tools: ["Next.js", "React", "Component systems", "Performance tuning"],
+    },
+    {
+      label: "Motion Direction",
+      headline: "Use movement to direct attention, confidence, and meaning.",
+      body:
+        "Motion is part of the product language. It should explain state, add tension, and make the work feel resolved instead of static.",
+      tools: ["GSAP", "Framer Motion", "Three.js", "Scroll choreography"],
+    },
+    {
+      label: "AI-Accelerated Delivery",
+      headline: "Move faster without letting the work become generic.",
+      body:
+        "I use AI to compress iteration time, but the taste, the decisions, and the product judgment stay deliberate.",
+      tools: ["Agent workflows", "Rapid prototyping", "Prompt systems", "Faster implementation loops"],
+    },
+  ],
+  caseStudies: [
+    {
+      category: "Revenue Operations / B2B SaaS",
+      title: "Command Center For Revenue Operations",
+      poster: "/project-command.svg",
+      posterAlt: "Abstract brutalist poster for a revenue operations command center",
+      summary:
+        "A fragmented internal workflow became one operating layer built for faster commercial decisions.",
+      beats: [
+        {
+          label: "Context",
+          text: "The team was managing approvals, reporting, and action loops across too many disconnected surfaces.",
+        },
+        {
+          label: "Challenge",
+          text: "Important decisions were getting delayed because no single view made urgency, ownership, or next action obvious enough.",
+        },
+        {
+          label: "Intervention",
+          text: "I restructured the experience around decision moments, built a cleaner dashboard system, and made hierarchy do more of the operational work.",
+        },
+        {
+          label: "Outcome",
+          text: "The product became faster to scan, easier to trust, and better aligned to how the business actually moved.",
+        },
+      ],
+      outcomes: [
+        "42% faster handoff time",
+        "3 disconnected workflows merged",
+        "Launch-ready in 8 weeks",
+      ],
+      stack: ["Next.js", "TypeScript", "Design systems", "Analytics"],
+    },
+    {
+      category: "Applied AI / Operator Experience",
+      title: "Sales Intelligence Copilot",
+      poster: "/project-lattice.svg",
+      posterAlt: "Abstract brutalist poster for an AI sales intelligence workspace",
+      summary:
+        "An impressive AI concept became a calmer, more useful operator workflow built around trust and guided action.",
+      beats: [
+        {
+          label: "Context",
+          text: "The product had strong AI capability but the user experience felt noisy, technical, and hard to adopt inside day-to-day sales work.",
+        },
+        {
+          label: "Challenge",
+          text: "Without stronger state clarity, the system felt clever without feeling operationally dependable.",
+        },
+        {
+          label: "Intervention",
+          text: "I cut interface clutter, introduced guided flow states, and used motion to make the system's logic easier to follow.",
+        },
+        {
+          label: "Outcome",
+          text: "The experience felt less like prompting software and more like an actual decision-support surface.",
+        },
+      ],
+      outcomes: [
+        "Sharper onboarding path",
+        "Higher confidence in output review",
+        "Less hesitation across early testers",
+      ],
+      stack: ["Next.js", "LLM orchestration", "Motion systems", "Email workflows"],
+    },
+    {
+      category: "Operations / Visibility Layer",
+      title: "Logistics Visibility Interface",
+      poster: "/project-pulse.svg",
+      posterAlt: "Abstract brutalist poster for a logistics visibility interface",
+      summary:
+        "A dense operational surface was reframed into a clearer control layer for teams working under response pressure.",
+      beats: [
+        {
+          label: "Context",
+          text: "Operators were processing too much information before they could identify what actually mattered right now.",
+        },
+        {
+          label: "Challenge",
+          text: "The interface carried data, but it did not carry urgency, confidence, or momentum well enough.",
+        },
+        {
+          label: "Intervention",
+          text: "I rebuilt the experience around state clarity, urgency grouping, and compact visual rhythm so the product became easier to act through.",
+        },
+        {
+          label: "Outcome",
+          text: "The system became more useful under pressure and the interface started behaving like an operational tool, not a data dump.",
+        },
+      ],
+      outcomes: [
+        "Faster issue recognition",
+        "Cleaner state management patterns",
+        "More confident team-wide usage",
+      ],
+      stack: ["React", "Operational UI", "System architecture", "Realtime thinking"],
+    },
+  ],
+  experienceItems: [
+    {
+      period: "2024 - Present",
+      role: "Independent Product Engineer",
+      company: "Selected client and product engagements",
+      summary:
+        "Partnering with teams that need stronger product direction, sharper interfaces, and faster movement from rough idea to real release.",
+      highlights: [
+        "Led product shaping alongside implementation",
+        "Built premium marketing and app surfaces in Next.js",
+        "Improved design-to-code quality without slowing momentum",
+      ],
+    },
+    {
+      period: "2022 - 2024",
+      role: "Product-Focused Frontend Engineer",
+      company: "Studio and agency-style delivery",
+      summary:
+        "Worked across multiple products where the expectation was not just clean delivery, but stronger judgment around interface quality and user flow.",
+      highlights: [
+        "Turned rough requirements into launchable flows",
+        "Built reusable UI foundations across products",
+        "Balanced polish with delivery pressure",
+      ],
+    },
+    {
+      period: "2020 - 2022",
+      role: "Full Stack Engineer",
+      company: "Startup and delivery environments",
+      summary:
+        "Built across the stack while sharpening the instinct for what businesses actually need from software beyond technical completion.",
+      highlights: [
+        "Worked end-to-end across frontend and backend",
+        "Handled shifting scope without losing rhythm",
+        "Built confidence in shipping under uncertainty",
+      ],
+    },
+  ],
+  testimonials: [
+    {
+      quote:
+        "He brings product sense into engineering conversations, which changes the quality of what gets shipped.",
+      name: "Aarav Mehta",
+      role: "Product Lead, SaaS",
+    },
+    {
+      quote:
+        "Tarang is strongest when the brief is still messy. He creates clarity, then moves with conviction.",
+      name: "Nikita Rao",
+      role: "Design Director",
+    },
+    {
+      quote:
+        "You can trust him with a high-visibility surface. The work feels sharp, thoughtful, and commercially aware.",
+      name: "Rahul Sethi",
+      role: "Founder, Product Studio",
+    },
+  ],
   connect: {
     eyebrow: "Let's Connect",
-    title: "If the brief is ambitious, unclear, or moving fast, I'm interested.",
+    title: "If the product matters, the brief can start imperfect.",
     description:
-      "I'm most useful when a team needs product judgment, strong interface execution, and someone who can move the work forward without waiting for perfect conditions.",
-    email: "hello@yourstudio.dev",
+      "I'm most useful when a team needs product judgment, strong interface execution, and someone who can move the work forward without waiting for ideal conditions.",
     availability: [
-      "Portfolio and product websites",
-      "0->1 SaaS surfaces",
+      "0->1 product surfaces",
+      "Portfolio and launch sites with direction",
       "Design-sensitive frontend systems",
     ],
     formNote:
-      "EmailJS is wired as the contact transport. In production, add the public environment variables and your form will start sending immediately.",
+      "EmailJS still powers the form. Add the public variables in production and the contact flow is ready to send.",
+    email: "hello@yourstudio.dev",
   },
   socialLinks: [
     {

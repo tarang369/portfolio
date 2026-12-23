@@ -8,7 +8,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 
 const cyan = "#49f7ff";
 
-function texture(width, height, draw) {
+export function texture(width, height, draw) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
@@ -19,7 +19,7 @@ function texture(width, height, draw) {
 }
 
 // Studio strips reflected by the bevels, without an external HDR or a bloom pass.
-function studio() {
+export function studio() {
   return texture(256, 256, ctx => {
     const light = ctx.createLinearGradient(50, 0, 206, 256);
     ["#2b3943", "#fcffff", "#8b9da9", "#3b4957", "#cad9df", "#536475",
@@ -37,7 +37,7 @@ function studio() {
   });
 }
 
-function lines(points, material) {
+export function lines(points, material) {
   return new LineSegments(new BufferGeometry().setFromPoints(points.map(p => new Vector3(...p))), material);
 }
 
@@ -50,7 +50,7 @@ function plate(points, z, depth, bevel) {
   }).translate(0, 0, z);
 }
 
-function join(parts) {
+export function join(parts) {
   const flat = parts.map(part => part.index ? part.toNonIndexed() : part);
   const result = mergeGeometries(flat);
   for (const part of new Set([...parts, ...flat])) part.dispose();

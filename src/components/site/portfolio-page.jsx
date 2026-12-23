@@ -119,12 +119,14 @@ function Navigation() {
 
 function Sculpture({ progress }) {
   const [ready, setReady] = useState(false);
+  const [cube, setCube] = useState(false);
+  useEffect(() => setCube(new URLSearchParams(window.location.search).get("scene") === "cube"), []);
   return (
     <div className="scene" aria-hidden="true">
       <div className="art">
         <div className="orbital">
-          {!ready && <div className="fallback" />}
-          <HeroCanvas progress={progress} onReady={setReady} />
+          {!ready && <div className={cube ? "fallback cube" : "fallback"} />}
+          <HeroCanvas progress={progress} onReady={setReady} cube={cube} />
         </div>
         <span className="cross" /><span className="cross" />
         <span className="cross" /><span className="cross" />

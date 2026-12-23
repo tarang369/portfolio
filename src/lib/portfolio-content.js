@@ -24,10 +24,10 @@ export const portfolioContent = {
   },
   about: {
     label: "More about me",
-    portrait: "/tarang-jain.webp",
+    portrait: "/tarang-portrait.webp",
     paragraphs: [
-      "I started in frontend because I love the detail that goes into a good interface. These days, I like being in the room early enough to ask who we're building for and what would make their day easier.",
-      "When ProApp needed help getting its mobile app ready for launch, I picked up React Native. I went on to build the interactive stories feature that shipped with the app. That's how I like to work: find the gap, learn what's needed and see it through.",
+      "Even when I’m off the clock, I’m curious about how things work. If an app makes something complicated feel effortless, I’ll go back through it just to figure out what the team got right.",
+      "Frontend is where I started. Over the years, I’ve shipped web products across different frameworks, built APIs and databases, and taken mobile apps to launch with React Native. I like being the person who spots a gap, learns what’s needed and sees it through.",
     ],
   },
   storyChapters: [
@@ -247,7 +247,7 @@ export const portfolioContent = {
     },
   ],
   recommendationLinks: {
-    LinkedIn: "https://www.linkedin.com/in/tdev/details/recommendations/",
+    LinkedIn: "https://www.linkedin.com/in/tdev/",
     Upwork: "https://www.upwork.com/freelancers/~014e618562c9a5e79e",
   },
   testimonials: [

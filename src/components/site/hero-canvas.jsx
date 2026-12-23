@@ -3,9 +3,8 @@
 import { Canvas } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
 import GyroscopicCore from "./gyroscopic-core";
-import GenesisCube from "./genesis-cube";
 
-export default function HeroCanvas({ progress, onReady, cube }) {
+export default function HeroCanvas({ progress, onReady }) {
     const host = useRef(null);
     const [visible, setVisible] = useState(false);
     const [supported, setSupported] = useState(false);
@@ -50,8 +49,7 @@ export default function HeroCanvas({ progress, onReady, cube }) {
                         onReady(true);
                     }}
                 >
-                    {cube ? <GenesisCube progress={progress} still={still} />
-                        : <GyroscopicCore progress={progress} still={still} />}
+                    <GyroscopicCore progress={progress} still={still} />
                 </Canvas>
             )}
         </div>

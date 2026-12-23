@@ -50,6 +50,20 @@ function ResumeContent() {
   );
 }
 
+function HighlightFirst({ text, tag: Tag = "b" }) {
+  const [first, ...rest] = text.split(" ");
+  return <><Tag>{first}</Tag> {rest.join(" ")}</>;
+}
+
+function DialogActions({ printable = false }) {
+  return (
+    <form method="dialog" className="dialog-actions">
+      {printable && <button type="button" onClick={() => window.print()}>Print / Save PDF</button>}
+      <button className="dismiss" aria-label="Close">&times;</button>
+    </form>
+  );
+}
+
 function Resume() {
   const dialog = useRef(null);
   if (resume) {
@@ -61,10 +75,7 @@ function Resume() {
         Resume <ArrowUpRightIcon />
       </button>
       <dialog ref={dialog} className="reader cv" aria-label="Resume" data-lenis-prevent="">
-        <div className="reader-bar">
-          <button type="button" onClick={() => window.print()}>Print / Save PDF</button>
-          <form method="dialog"><button>Close &times;</button></form>
-        </div>
+        <DialogActions printable />
         <ResumeContent />
       </dialog>
     </>
@@ -119,14 +130,12 @@ function Navigation() {
 
 function Sculpture({ progress }) {
   const [ready, setReady] = useState(false);
-  const [cube, setCube] = useState(false);
-  useEffect(() => setCube(new URLSearchParams(window.location.search).get("scene") === "cube"), []);
   return (
     <div className="scene" aria-hidden="true">
       <div className="art">
         <div className="orbital">
-          {!ready && <div className={cube ? "fallback cube" : "fallback"} />}
-          <HeroCanvas progress={progress} onReady={setReady} cube={cube} />
+          {!ready && <div className="fallback" />}
+          <HeroCanvas progress={progress} onReady={setReady} />
         </div>
         <span className="cross" /><span className="cross" />
         <span className="cross" /><span className="cross" />
@@ -197,17 +206,14 @@ function Hero() {
         <LocalTime />
       </div>
       <dialog ref={aboutDialog} className="reader about" aria-labelledby="about-title" data-lenis-prevent="">
-        <div className="reader-bar">
-          <span className="micro">{about.label}</span>
-          <form method="dialog"><button>Close &times;</button></form>
-        </div>
+        <DialogActions />
         <article>
           <div>
             <div className="micro">{site.role} / {site.location}</div>
-            <h2 id="about-title">{site.name}</h2>
+            <h2 id="about-title"><HighlightFirst text={site.name} /></h2>
             {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
-          <Image src={about.portrait} alt={site.name} width={1280} height={960}
+          <Image src={about.portrait} alt={site.name} width={960} height={1280}
             sizes="(max-width: 800px) 90vw, 620px" />
         </article>
       </dialog>
@@ -238,7 +244,7 @@ function Identity() {
         <article className="frame statement" key={headline}>
           <div className="words">
             <div className="micro">How I work &nbsp; / &nbsp; {number(i)}</div>
-            <h2>{headline}</h2>
+            <h2><HighlightFirst text={headline} tag="mark" /></h2>
             <p>{body}</p>
           </div>
         </article>
@@ -329,10 +335,7 @@ function Work() {
 
       <dialog ref={reader} className="reader" aria-labelledby="case-title"
         data-lenis-prevent="" onClose={() => setSelected(null)}>
-        <div className="reader-bar">
-          <span className="micro">Case study</span>
-          <form method="dialog"><button>Close &times;</button></form>
-        </div>
+        <DialogActions />
         {selected && (
           <article>
             <div className="micro">{selected.category}</div>
@@ -391,7 +394,7 @@ function Recommendations() {
             <figcaption>
               <div><strong>{name}</strong>{role}</div>
               <a href={content.recommendationLinks[source]} target="_blank" rel="noreferrer"
-                aria-label={`View ${name}'s recommendation on ${source}`}>{source} <ArrowUpRightIcon /></a>
+                aria-label={`View Tarang's ${source} profile`}>{source} <ArrowUpRightIcon /></a>
             </figcaption>
           </figure>
         ))}

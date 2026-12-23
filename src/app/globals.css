@@ -28,18 +28,14 @@ a:hover { color: var(--ice); }
 a svg { width: 1.35em; height: 1.35em; flex-shrink: 0; }
 main { overflow: clip; isolation: isolate; }
 main::before {
-  --grid-size: calc(52px * 2 * 2 / 3);
-  --grid-line: #a1d0dc28;
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: -1;
   background:
-    linear-gradient(var(--grid-line) 1.5px, transparent 1.5px) 0 0 / var(--grid-size) var(--grid-size),
-    linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px) 0 0 / var(--grid-size) var(--grid-size),
+    url("/grid.svg") center / 100% 100% no-repeat,
     radial-gradient(ellipse 47% 63% at 78% 48%, #112328, transparent);
-  mask-image: linear-gradient(90deg, #0003, #0006 40%, #000 80%);
 }
 .opening-story { display: grid; }
 .story-body, .scene { grid-area: 1/1; min-width: 0; }
@@ -129,6 +125,8 @@ html[data-intro] { overflow: hidden; }
   transform: translateY(calc(-18% * var(--scroll)));
 }
 .availability { color: #dde1e7; }
+.hero-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; }
+.hero-meta .availability { color: var(--ice); gap: 8px; }
 .availability i {
   width: 7px;
   height: 7px;
@@ -184,16 +182,7 @@ h1 {
   pointer-events: auto;
 }
 .orbital, .canvas, .fallback { position: absolute; inset: 0; }
-.fallback { display: grid; place-items: center; transform: rotate(-22deg) scaleY(.82); }
-.fallback i {
-  position: absolute;
-  width: 35%;
-  height: 19%;
-  border-radius: 50%;
-  border: 2px solid #c8dbde;
-  transform: rotate(calc(var(--slice) * 11.25deg)) translateX(82%) rotate(calc(var(--slice) * 16.875deg));
-}
-.fallback i:nth-child(8n) { border-color: var(--ice); }
+.fallback { background: url("/genesis.webp") center / contain no-repeat; }
 .cross { position: absolute; width: 12px; height: 12px; pointer-events: none; }
 .cross:before, .cross:after { content: ""; position: absolute; top: 50%; width: 100%; height: 1px; background: #ffffff75; }
 .cross:after { transform: rotate(90deg); }
@@ -211,6 +200,8 @@ h1 {
   border-top: 1px solid var(--rule);
 }
 .hero-base a { gap: 16px; }
+.local-time { text-align: right; }
+.local-time time { color: var(--ice); margin-left: 1em; }
 .scroll-line { width: 1px; height: 24px; background: #444; overflow: hidden; }
 .scroll-line:before { content: ""; display: block; width: 100%; height: 100%; background: white; animation: slide 2.4s infinite ease-in-out; }
 @keyframes slide { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
@@ -370,7 +361,8 @@ html:has(.reader[open]) { overflow: hidden; }
 .about { width: min(1060px, 94vw); height: fit-content; max-height: 92dvh; }
 .about article { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--inset); align-items: center; }
 .about p + p { margin-top: 1em; }
-.about img { height: 100%; object-fit: cover; object-position: 83% center; filter: grayscale(1); }
+.about article .micro { color: var(--ice); }
+.about img { height: 100%; object-fit: cover; object-position: 83% center; }
 .proof { grid-template-columns: 47% 43%; gap: 10%; }
 .period { font-size: min(3.5vw, 7svh); color: #b4b7be; margin-bottom: 5svh; }
 .proof h2 { font-size: min(8.4vw, 14svh); }
@@ -427,7 +419,6 @@ footer a:last-child svg { transform: rotate(180deg); }
   header { background: #030303f5; }
   .manifesto > div { display: grid; font-size: 16vw; gap: 0; }
   .manifesto p { max-width: 31ch; }
-  main::before { --grid-size: 48px; }
   .index-heading { padding: 8vw 0; }
   .ribbon { font-size: 26vw; }
   .menu { display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; margin-right: -8px; }
@@ -539,6 +530,8 @@ footer a:last-child svg { transform: rotate(180deg); }
   footer a:not(:last-child) svg { display: none; }
 }
 @media (max-width: 375px) {
+  .hero-meta { column-gap: 12px; }
+  .local-time time { display: block; }
   .actions { gap: 12px; }
   .button { padding-inline: 14px; }
   .resume { font-size: 13px; }
@@ -554,6 +547,9 @@ footer a:last-child svg { transform: rotate(180deg); }
 }
 @media (max-width: 800px) and (max-height: 680px) {
   .art { width: 24svh; bottom: 56px; }
+  #identity .stage { padding-top: calc(var(--header) + 10px); gap: 12px; }
+  .statement h2 { margin-block: .24em; }
+  .statement p { line-height: 1.5; }
   .hero { padding-bottom: calc(24svh + 68px); padding-top: var(--header); }
   .stats { margin-top: 12px; padding-top: 10px; }
   .actions { margin-top: 14px; }

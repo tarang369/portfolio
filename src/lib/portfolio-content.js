@@ -19,7 +19,7 @@ export const portfolioContent = {
   },
   hero: {
     support: "I help teams decide what's worth building, then turn complex ideas into products that feel simple to use.",
-    stats: [["5", "Years"], ["12", "Projects"], ["10", "Clients"]],
+    stats: [["5", "Years"], ["15", "Projects"], ["10", "Clients"]],
     ctaPrimary: { label: "View work", href: "#work" },
   },
   about: {

@@ -123,7 +123,7 @@ function Sculpture({ progress }) {
     <div className="scene" aria-hidden="true">
       <div className="art">
         <div className="orbital">
-          {!ready && <div className="fallback">{Array.from({ length: 32 }, (_, i) => <i key={i} style={{ "--slice": i }} />)}</div>}
+          {!ready && <div className="fallback" />}
           <HeroCanvas progress={progress} onReady={setReady} />
         </div>
         <span className="cross" /><span className="cross" />
@@ -133,13 +133,36 @@ function Sculpture({ progress }) {
   );
 }
 
+function LocalTime() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const clock = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit",
+    });
+    const tick = () => setTime(clock.format(new Date()));
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <span className="local-time">
+      {site.location}
+      {time && <time dateTime={time}>{time} IST</time>}
+    </span>
+  );
+}
+
 function Hero() {
   const aboutDialog = useRef(null);
   const { about } = content;
   return (
     <section id="home" className="hero">
       <div className="hero-copy">
-        <div className="availability micro"><i /> {site.role}</div>
+        <div className="hero-meta micro">
+          <span>{site.role}</span>
+          <span className="availability micro"><i /> {site.availability}</span>
+        </div>
         <h1 aria-label={site.name}>
           {site.name.split(" ").map((line) => (
             <span className="line" key={line} aria-hidden="true">
@@ -169,7 +192,7 @@ function Hero() {
       </div>
       <div className="hero-base micro">
         <a href="#identity"><span className="scroll-line" />Scroll to explore</a>
-        <span>{site.location}</span>
+        <LocalTime />
       </div>
       <dialog ref={aboutDialog} className="reader about" aria-labelledby="about-title" data-lenis-prevent="">
         <div className="reader-bar">

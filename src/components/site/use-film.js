@@ -175,6 +175,8 @@ export default function useFilm(progress) {
       });
       const hero = document.getElementById("home");
       const scene = document.querySelector(".scene");
+      const identity = document.getElementById("identity");
+      const statementCount = identity.querySelectorAll(".frame").length;
       const syncHero = ({ progress: value }) => {
         hero.style.setProperty("--scroll", value);
         if (compact) scene.style.setProperty("--transition", value);
@@ -184,12 +186,25 @@ export default function useFilm(progress) {
         onUpdate: syncHero, onRefresh: syncHero,
       });
 
+      // One unit for the hero, then one per statement, matching sceneTimeline's meter.
+      let split = 1;
       const syncSculpture = ({ progress: value }) => {
-        progress.current = value;
+        const beat = value <= split ? value / split : 1 + (value - split) / (1 - split) * statementCount;
+        // On phones the model moves out of view between the hero and the pinned stage.
+        // Keep the drafting sweep visible after the mobile transition.
+        progress.current = compact && beat < 1.55 ? Math.max(0, (beat - .78) / .77) * 1.55 : beat;
       };
       ScrollTrigger.create({
         trigger: ".opening-story", start: "top top", end: "bottom bottom",
-        onUpdate: syncSculpture, onRefresh: syncSculpture,
+        onUpdate: syncSculpture,
+        onRefresh: (trigger) => {
+          split = Math.min(1, hero.offsetHeight / (trigger.end - trigger.start));
+          syncSculpture(trigger);
+        },
+      });
+      gsap.fromTo(".art", { autoAlpha: 1 }, {
+        autoAlpha: 0, ease: "none",
+        scrollTrigger: { trigger: "#work", start: "top 100%", end: "top 55%", scrub: true },
       });
       gsap.fromTo(".ribbon", { xPercent: -4 }, {
         xPercent: -52, ease: "none",

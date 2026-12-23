@@ -10,7 +10,7 @@ const initialForm = {
   message: "",
 };
 
-export default function ContactForm({ contactEmail, note }) {
+export default function ContactForm({ contactEmail }) {
   const [form, setForm] = useState(initialForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState({
@@ -122,7 +122,7 @@ export default function ContactForm({ contactEmail, note }) {
         <textarea
           name="message"
           onChange={handleChange}
-          placeholder="What would you like to build or improve?"
+          placeholder="What would you like to collaborate on?"
           required
           rows="4"
           value={form.message}
@@ -142,7 +142,7 @@ export default function ContactForm({ contactEmail, note }) {
           aria-live="polite"
           className={`form-status ${status.message ? `form-status--${status.tone}` : ""}`}
         >
-          {status.message || (isConfigured ? note : "Form offline. Please email me directly.")}
+          {status.message || (isConfigured ? "" : "Form offline. Please email me directly.")}
         </p>
       </div>
     </form>

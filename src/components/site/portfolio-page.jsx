@@ -374,7 +374,13 @@ function Proof() {
           </div>
           <div className="contributions">
             <p>{summary}</p>
-            {products && <div className="products">{products}</div>}
+            {products && (
+              <div className="products">
+                {products.map(([name, category]) => (
+                  <span key={name}><strong>{name}</strong> / {category}</span>
+                ))}
+              </div>
+            )}
           </div>
         </article>
       ))}
@@ -388,10 +394,13 @@ function Recommendations() {
       <div className="chapter-label micro"><span>05 / Testimonials</span></div>
       <h2 id="quotes-title">What they say</h2>
       <div className="quotes">
-        {testimonials.map(({ quote, name, role, source }) => (
+        {testimonials.map(({ quote, name, role, source, photo }) => (
           <figure key={name}>
             <blockquote>&ldquo;{quote}&rdquo;</blockquote>
             <figcaption>
+              {photo ? <Image className="avatar" src={photo} alt="" width={40} height={40} /> : (
+                <span className="avatar" aria-hidden="true">{name.split(" ").map(part => part[0]).join("")}</span>
+              )}
               <div><strong>{name}</strong>{role}</div>
               <a href={content.recommendationLinks[source]} target="_blank" rel="noreferrer"
                 aria-label={`View Tarang's ${source} profile`}>{source} <ArrowUpRightIcon /></a>
@@ -413,20 +422,29 @@ function Connect() {
         </h2>
       </div>
       <div>
-        <ContactForm contactEmail={email} note={connect.formNote} />
+        <ContactForm contactEmail={email} />
         <div className="contact-links">
           <a href={`mailto:${email}`}>Email <ArrowUpRightIcon /></a>
           {content.socialLinks.map(({ href, label }) => (
             <a key={label} href={href} target="_blank" rel="noreferrer">{label} <ArrowUpRightIcon /></a>
           ))}
           {whatsapp && <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRightIcon /></a>}
+          <span>Discord: <strong>{connect.discord}</strong></span>
         </div>
       </div>
-      <footer>
-        <span>{site.name} / {site.role}</span>
-        <a href="#home">Back to top <ArrowDownIcon /></a>
-      </footer>
     </section>
+  );
+}
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([hero]) => setVisible(!hero.isIntersecting));
+    observer.observe(document.getElementById("home"));
+    return () => observer.disconnect();
+  }, []);
+  return visible && (
+    <a className="back-top" href="#home" aria-label="Back to top"><ArrowDownIcon /></a>
   );
 }
 
@@ -450,6 +468,7 @@ export default function PortfolioPage() {
         <Proof />
         <Recommendations />
         <Connect />
+        <BackToTop />
       </main>
       {!resume && <div className="print-resume"><ResumeContent /></div>}
     </MotionConfig>

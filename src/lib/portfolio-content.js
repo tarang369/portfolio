@@ -117,6 +117,7 @@ export const portfolioContent = {
     },
     {
       title: "ZebPay",
+      url: "https://zebpay.com/exchange/BTC-INR",
       poster: "/zebpay.jpg",
       subhead: "Trading dashboard",
       caption: "Live prices and charts that stay readable on a phone.",
@@ -215,35 +216,35 @@ export const portfolioContent = {
       role: "Frontend Developer",
       company: "Punctualiti",
       summary: "I led the frontend migration across multiple modules while working with the founder and designers on a new design system. Teams could adapt forms, permissions and workflows for each client and site without maintaining separate versions of the product.",
-      products: "Punctualiti / Facility management (CMMS)",
+      products: [["Punctualiti", "Facility management (CMMS)"]],
     },
     {
       period: "Jun 2023 - Aug 2023",
       role: "Frontend Developer",
       company: "ALLPS",
       summary: "I built the dashboard where manga artists could turn a written scene into a visual draft. I worked directly with the client and designer on two image-heavy sites introducing the platform to artists, architects and interior designers.",
-      products: "AMI / AI content creation",
+      products: [["AMI", "AI content creation"]],
     },
     {
       period: "Apr 2022 - Oct 2022",
       role: "Frontend Developer",
       company: "ProCreator",
       summary: "I brought live market data to a redesigned trading dashboard and built the application flow for legal funding. For ProApp's mobile launch, I shipped course screens and a reusable React Native library for interactive stories.",
-      products: "ProApp / Design education · ZebPay / Fintech · ClaimSlate / Legal tech",
+      products: [["ProApp", "Design education"], ["ZebPay", "Fintech"], ["ClaimSlate", "Legal tech"]],
     },
     {
       period: "Nov 2020 - Mar 2022",
       role: "Full Stack Developer",
       company: "SocialStar",
       summary: "I built the campaign, social feed and rewards features used by 6,000 employees across 15+ organizations. I owned the work from database schemas and GraphQL APIs through to the interface, using feature flags to tailor the platform to each company.",
-      products: "SocialStar / Employee engagement",
+      products: [["SocialStar", "Employee engagement"]],
     },
     {
       period: "Oct 2019 - Oct 2020",
       role: "Full Stack Developer",
       company: "Binary Numbers",
       summary: "I built dashboards that helped film crews track expenses against production budgets. In healthcare, I worked across the React interface, Node.js APIs and MySQL database behind a symptom reporting app.",
-      products: "Kozo / Film production · UnPaniq / Healthcare · Brij / Cinema",
+      products: [["Kozo", "Film production"], ["UnPaniq", "Healthcare"], ["Brij", "Cinema"]],
     },
   ],
   recommendationLinks: {
@@ -260,7 +261,7 @@ export const portfolioContent = {
   ],
   connect: {
     title: "Let's build something.",
-    formNote: "I'll reply to the email you provide.",
+    discord: "tarang._",
     email: "tdev.js@gmail.com",
   },
   socialLinks: [

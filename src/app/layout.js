@@ -1,8 +1,9 @@
-import { Bricolage_Grotesque, Manrope } from "next/font/google";
+import { Bebas_Neue, Manrope } from "next/font/google";
 
 import "./globals.css";
 
-const displayFont = Bricolage_Grotesque({
+const displayFont = Bebas_Neue({
+  weight: "400",
   subsets: ["latin"],
   variable: "--font-display",
 });
@@ -29,6 +30,18 @@ export default function RootLayout({ children }) {
       className={`${displayFont.variable} ${bodyFont.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Decide before first paint. Never hide the page if JS or storage is unavailable. */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            if (!location.hash && !sessionStorage.getItem('tj:intro') &&
+                !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              document.documentElement.dataset.intro = 'loading';
+              setTimeout(() => delete document.documentElement.dataset.intro, 7000);
+            }
+          } catch {}
+        ` }} />
+      </head>
       <body>{children}</body>
     </html>
   );

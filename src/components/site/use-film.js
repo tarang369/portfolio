@@ -4,18 +4,120 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
 
+function opening() {
+  const root = document.documentElement;
+  if (!root.dataset.intro) return;
+
+  const splits = Array.from(document.querySelectorAll(".headline"), (el) =>
+    new SplitType(el, { types: "words,chars", tagName: "span" })
+  );
+  const skip = document.querySelector(".intro button");
+  const percent = document.querySelector(".loader span");
+  const line = document.querySelector(".loader i");
+  const counter = { value: 0 };
+  const update = () => {
+    percent.textContent = Math.round(counter.value);
+    line.style.transform = `scaleX(${counter.value / 100})`;
+  };
+  const finish = () => {
+    delete root.dataset.intro;
+    try { sessionStorage.setItem("tj:intro", "seen"); } catch { /* Storage is optional. */ }
+  };
+  const sequence = gsap.timeline({ paused: true })
+    .to(counter, { value: 90, duration: .84, ease: "power2.out", onUpdate: update })
+    .addLabel("waiting")
+    .to(counter, { value: 100, duration: .21, ease: "none", onUpdate: update })
+    .to(".loader", { opacity: 0, y: -16, duration: .22 }, "+=.09")
+    .fromTo(".manifesto span", { yPercent: 100, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: .5, stagger: .13, ease: "power3.out" })
+    .fromTo(".manifesto p", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .38 }, "-=.26")
+    .to(".manifesto", { yPercent: -22, opacity: 0, duration: .33 }, "+=.86")
+    .to(".curtain", { yPercent: (i) => i ? 101 : -101, ease: "power4.inOut", duration: .82 }, "-=.19")
+    .call(finish)
+    .from(".headline .char", { yPercent: 110, duration: .8, ease: "power4.out", stagger: .035 }, "-=.51")
+    .from(".orbital", { scale: .72, opacity: 0, duration: 1.05, ease: "power3.out" }, "<")
+    .from(".hero-copy > :not(h1)", { opacity: 0, y: 12, duration: .5, stagger: .06 }, "<.24");
+
+  // The final 10% waits for the page and fonts, never for a WebGL context.
+  let ready = false;
+  let disposed = false;
+  const proceed = () => {
+    ready = true;
+    if (!disposed && sequence.paused()) sequence.play();
+  };
+  const loaded = () => document.fonts.ready.then(proceed);
+  if (document.readyState === "complete") loaded();
+  else window.addEventListener("load", loaded);
+  const limit = setTimeout(proceed, 2300);
+  sequence.call(() => { if (!ready) sequence.pause(); }, null, "waiting").play();
+  const skipIntro = () => {
+    sequence.progress(1, true).pause();
+    finish();
+  };
+  const key = (e) => {
+    if (root.dataset.intro && ["Escape", "Tab", "PageDown", "ArrowDown", " "].includes(e.key)) skipIntro();
+  };
+  skip.addEventListener("click", skipIntro);
+  window.addEventListener("keydown", key);
+  return () => {
+    disposed = true;
+    clearTimeout(limit);
+    skip.removeEventListener("click", skipIntro);
+    window.removeEventListener("keydown", key);
+    window.removeEventListener("load", loaded);
+    sequence.revert();
+    splits.forEach((split) => split.revert());
+  };
+}
+
+function horizontalWork(compact) {
+  const work = document.getElementById("work");
+  const stage = work.querySelector(".showcase");
+  const track = work.querySelector(".track");
+  const slides = Array.from(track.children);
+  const counter = work.querySelector(".counter span");
+  if (slides.length < 2) return;
+  const stride = () => slides[1].offsetLeft - slides[0].offsetLeft;
+  const distance = () => stride() * (slides.length - 1);
+  const measure = () => {
+    work.style.setProperty("--travel", Math.round(distance() * (compact ? 1 : .78)) + "px");
+  };
+  work.classList.add("horizontal");
+  measure();
+  const tween = gsap.to(track, {
+    x: () => -distance(), ease: "none",
+    scrollTrigger: {
+      trigger: work, start: "top top", end: () => "+=" + (work.offsetHeight - stage.offsetHeight),
+      invalidateOnRefresh: true, scrub: true, onRefreshInit: measure,
+      onUpdate: ({ progress }) => {
+        const current = Math.round(progress * (slides.length - 1));
+        counter.textContent = String(current + 1).padStart(2, "0");
+      },
+    },
+  });
+  const focus = (event) => {
+    const i = slides.indexOf(event.target);
+    if (i < 0 || !event.target.matches(":focus-visible")) return;
+    const { start, end } = tween.scrollTrigger;
+    window.scrollTo({ top: start + (end - start) * i / (slides.length - 1), behavior: "instant" });
+  };
+  track.addEventListener("focusin", focus);
+  return () => {
+    track.removeEventListener("focusin", focus);
+    work.classList.remove("horizontal");
+    work.style.removeProperty("--travel");
+  };
+}
+
 function sceneTimeline(section, compact) {
   const frames = Array.from(section.querySelectorAll(".frame"));
   const stage = section.querySelector(".stage");
   const timeline = gsap.timeline({ defaults: { ease: "none" } });
   const distance = compact ? 28 : 68;
-  let cursor = 0;
 
   frames.forEach((frame, index) => {
-    const beats = Array.from(frame.querySelectorAll(".beat"));
-    const length = beats.length || 1;
     const previous = frames[index - 1];
-    const enter = Math.max(0, cursor - .35);
+    const enter = Math.max(0, index - .35);
 
     if (index) {
       gsap.set(frame, { autoAlpha: 0 });
@@ -25,36 +127,12 @@ function sceneTimeline(section, compact) {
     }
 
     const contour = frame.querySelector(".contours");
-    const ribbon = frame.querySelector(".ribbon");
     const contributions = frame.querySelector(".contributions");
-    const poster = frame.querySelector(".poster");
     if (contour) timeline.fromTo(contour, { rotation: -24, scale: .82 }, { rotation: 36, scale: 1.2, duration: 1.3 }, enter);
-    if (ribbon) timeline.fromTo(ribbon, { xPercent: index % 2 ? -46 : -16 }, { xPercent: index % 2 ? -16 : -46, duration: 1.3 }, enter);
     if (contributions) timeline.fromTo(contributions, { y: distance, opacity: .65 }, { y: 0, opacity: 1, duration: .65 }, enter);
-    if (poster) {
-      if (!compact && index) {
-        timeline.from(poster, { clipPath: "inset(100% 0 0 0)", duration: .58, ease: "power2.out" }, enter);
-      }
-      const image = poster.querySelector("img");
-      if (image) {
-        timeline.fromTo(image, { scale: 1.08 }, { scale: 1, duration: length }, cursor);
-      } else {
-        poster.querySelectorAll("li").forEach((step, i) => {
-          timeline.fromTo(step, { x: -12, opacity: .55 }, { x: 0, opacity: 1, duration: .4 }, cursor + i);
-        });
-      }
-    }
-    beats.forEach((beat, i) => {
-      if (!i) return;
-      gsap.set(beat, { autoAlpha: 0 });
-      const start = cursor + i - .27;
-      timeline.to(beats[i - 1], { autoAlpha: 0, y: -24, duration: .24 }, start)
-        .fromTo(beat, { y: 25 }, { autoAlpha: 1, y: 0, duration: .3 }, start + .14);
-    });
-    cursor += length;
   });
 
-  timeline.to(section.querySelector(".meter i"), { scaleX: 1, duration: cursor }, 0);
+  timeline.to(section.querySelector(".meter i"), { scaleX: 1, duration: frames.length }, 0);
   ScrollTrigger.create({
     trigger: section,
     start: "top top",
@@ -69,17 +147,23 @@ export default function useFilm(progress) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
+    let initialAnchor = location.hash.slice(1);
     media.add({
       animate: "(prefers-reduced-motion: no-preference)",
       compact: "(max-width: 800px)",
       mouse: "(pointer: fine)",
     }, ({ conditions: { animate, compact, mouse } }) => {
-      if (!animate) return;
+      if (!animate) {
+        delete document.documentElement.dataset.intro;
+        return;
+      }
+      const clearIntro = opening();
+      const clearWork = horizontalWork(compact);
 
       const lenis = mouse ? new Lenis({
         lerp: .14,
         anchors: true,
-        prevent: () => Boolean(document.querySelector("dialog[open]")),
+        prevent: () => Boolean(document.documentElement.dataset.intro || document.querySelector("dialog[open]")),
       }) : null;
       const tick = (time) => lenis?.raf(time * 1000);
       if (lenis) {
@@ -87,21 +171,19 @@ export default function useFilm(progress) {
         gsap.ticker.add(tick);
       }
 
-      const splits = Array.from(document.querySelectorAll(".headline"), (el) =>
-        new SplitType(el, { types: "words,chars", tagName: "span" })
-      );
-      gsap.from(".headline .char", {
-        yPercent: 108, duration: .85, ease: "power4.out", stagger: .026,
+      gsap.from(".tool-row", {
+        y: 34, opacity: .2, stagger: .12,
+        scrollTrigger: { trigger: "#capabilities dl", start: "top 96%", end: "top 52%", scrub: true },
       });
-      gsap.from(".orbital", { scale: .8, opacity: 0, duration: 1.15, ease: "power3.out" });
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: "#home", start: "top top", end: "bottom top", scrub: true,
-          onUpdate: (s) => { progress.current = s.progress; },
-        },
-      })
-        .to(".hero-copy", { yPercent: -18, opacity: 0, ease: "none" }, 0)
-        .to(".art", { scale: 1.32, yPercent: 18, ease: "none" }, 0);
+      const hero = document.getElementById("home");
+      const syncHero = ({ progress: value }) => {
+        progress.current = value;
+        hero.style.setProperty("--scroll", value);
+      };
+      ScrollTrigger.create({
+        trigger: hero, start: "top top", end: "bottom top",
+        onUpdate: syncHero, onRefresh: syncHero,
+      });
 
       // Measure real line wraps before committing to a sticky layout.
       const chapters = Array.from(document.querySelectorAll(".chapter"));
@@ -157,8 +239,8 @@ export default function useFilm(progress) {
       document.fonts.ready.then(() => {
         if (!active) return;
         resize();
-        const target = document.getElementById(location.hash.slice(1));
-        if (target) target.scrollIntoView();
+        if (initialAnchor) document.getElementById(initialAnchor)?.scrollIntoView();
+        initialAnchor = "";
       });
 
       return () => {
@@ -169,7 +251,9 @@ export default function useFilm(progress) {
         chapters.forEach((section) => section.classList.remove("pinned"));
         gsap.ticker.remove(tick);
         lenis?.destroy();
-        splits.forEach((split) => split.revert());
+        clearIntro?.();
+        clearWork?.();
+        hero.style.removeProperty("--scroll");
         progress.current = 0;
       };
     });

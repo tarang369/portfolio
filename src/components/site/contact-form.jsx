@@ -39,7 +39,7 @@ export default function ContactForm({ contactEmail, note }) {
     if (!isConfigured) {
       setStatus({
         tone: "warning",
-        message: `The form is offline. Reach me directly at ${contactEmail}.`,
+        message: "The form is offline. Use the Email link instead.",
       });
       return;
     }
@@ -76,7 +76,7 @@ export default function ContactForm({ contactEmail, note }) {
       console.error(error);
       setStatus({
         tone: "error",
-        message: `The form could not send right now. Email me directly at ${contactEmail}.`,
+        message: "Your message could not be sent. Please use the Email link instead.",
       });
     } finally {
       setIsSubmitting(false);

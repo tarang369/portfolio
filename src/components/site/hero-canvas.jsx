@@ -6,9 +6,9 @@ import { RoundedBox } from "@react-three/drei";
 import { MathUtils } from "three";
 
 const surfaces = [
-  { color: "#344358", edge: "#aabcc9", height: .21 },
-  { color: "#265c89", edge: "#83ceff", height: .09 },
-  { color: "#252d39", edge: "#d3e5f2", height: .13 },
+  { color: "#333b40", edge: "#aabcc9", height: .21 },
+  { color: "#12454e", edge: "#51eef5", height: .09 },
+  { color: "#292e32", edge: "#d3e5f2", height: .13 },
 ];
 
 function Layer({ index }) {
@@ -31,7 +31,7 @@ function Layer({ index }) {
       <group position-y={height / 2}>
         {pattern.map(([x, z, w, d], i) => (
           <RoundedBox key={i} position={[x, .026, z]} args={[w, .055, d]} radius={.024}>
-            <meshStandardMaterial color={index === 1 ? "#acdeff" : "#586577"} metalness={.68} roughness={.28} />
+            <meshStandardMaterial color={index === 1 ? "#9df5fa" : "#667074"} metalness={.68} roughness={.28} />
           </RoundedBox>
         ))}
         {index === 1 && Array.from({ length: 4 }, (_, i) => (
@@ -39,7 +39,7 @@ function Layer({ index }) {
             {Array.from({ length: 9 }, (_, j) => (
               <mesh position={[(j - 4) * .13, .008, .94]} key={j}>
                 <boxGeometry args={[.02, .01, .72]} />
-                <meshBasicMaterial color="#8dccff" />
+                <meshBasicMaterial color="#62eaf5" />
               </mesh>
             ))}
           </group>
@@ -107,6 +107,7 @@ export default function HeroCanvas({ progress, onReady }) {
       {supported && (
         <Canvas
           orthographic
+          resize={{ offsetSize: true }}
           camera={{ position: [0, 0, 10], zoom: 100 }}
           dpr={[1, 1.5]}
           frameloop={visible && !still ? "always" : "demand"}
@@ -119,8 +120,8 @@ export default function HeroCanvas({ progress, onReady }) {
         >
           <ambientLight intensity={.95} />
           <directionalLight intensity={4} position={[-3, 4, 2]} />
-          <directionalLight intensity={5} position={[4, 2, -4]} color="#bddfff" />
-          <pointLight intensity={28} position={[-2, 2, 2]} color="#a5d6ff" />
+          <directionalLight intensity={5} position={[4, 2, -4]} color="#edffff" />
+          <pointLight intensity={28} position={[-2, 2, 2]} color="#c5f8ff" />
           <Assembly progress={progress} still={still} />
         </Canvas>
       )}

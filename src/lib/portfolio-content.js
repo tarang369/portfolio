@@ -43,10 +43,13 @@ export const portfolioContent = {
     { label: "Databases & CMS", tools: ["PostgreSQL", "MySQL", "Prisma", "Sanity"] },
     { label: "AI tools", tools: ["Claude", "Codex"] },
   ],
-  featured: ["ZebPay", "SocialStar", "ProApp", "ClaimSlate"],
+  featured: ["Punctualiti", "ZebPay", "SocialStar", "ProApp", "ClaimSlate"],
   caseStudies: [
     {
       title: "Punctualiti",
+      poster: "/punctualiti.webp",
+      subhead: "Facility management / CMMS",
+      caption: "One platform that adapts to each client, site and user role.",
       category: "Facility management / CMMS",
       credit: "Frontend Developer · 2024 to 2025",
       url: "https://punctualiti.com/",

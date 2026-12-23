@@ -6,7 +6,7 @@ import Image from "next/image";
 import { motion, MotionConfig } from "framer-motion";
 import { portfolioContent as content } from "@/lib/portfolio-content";
 import ContactForm from "./contact-form";
-import { ArrowDownIcon, ArrowUpRightIcon } from "./icons";
+import { ArrowDownIcon, ArrowUpRightIcon, ChatIcon } from "./icons";
 import useFilm from "./use-film";
 
 const HeroCanvas = dynamic(() => import("./hero-canvas"), { ssr: false });
@@ -67,12 +67,12 @@ function DialogActions({ printable = false }) {
 function Resume() {
   const dialog = useRef(null);
   if (resume) {
-    return <a className="resume" href={resume} target="_blank" rel="noreferrer">Resume <ArrowUpRightIcon /></a>;
+    return <a className="resume" href={resume} target="_blank" rel="noreferrer">Resume</a>;
   }
   return (
     <>
       <button type="button" className="resume" onClick={() => dialog.current.showModal()} aria-haspopup="dialog">
-        Resume <ArrowUpRightIcon />
+        Resume
       </button>
       <dialog ref={dialog} className="reader cv" aria-label="Resume" data-lenis-prevent="">
         <DialogActions printable />
@@ -119,7 +119,7 @@ function Navigation() {
       <nav id="nav" aria-label="Primary">
         {navigation.map(({ label, href }) => (
           <a key={href} href={href} onClick={() => setOpen(false)}>
-            {label}{href === "#connect" && <ArrowUpRightIcon />}
+            {label}{href === "#connect" && <ChatIcon />}
           </a>
         ))}
       </nav>
@@ -191,7 +191,7 @@ function Hero() {
         <div className="actions">
           <motion.a className="button" href={hero.ctaPrimary.href}
             whileHover={{ y: -4 }} whileTap={{ scale: .96 }}>
-            {hero.ctaPrimary.label} <ArrowDownIcon />
+            {hero.ctaPrimary.label}
           </motion.a>
           <Resume />
         </div>
@@ -321,7 +321,7 @@ function Work() {
       <section id="projects" aria-labelledby="index-title">
         <div className="index-heading">
           <span className="ribbon" aria-hidden="true">{content.indexRibbon} / {content.indexRibbon} / {content.indexRibbon}</span>
-          <h2 id="index-title">Project index</h2>
+          <h2 id="index-title"><mark>Project</mark> index</h2>
         </div>
         {caseStudies.map((study, i) => (
           <button className="index-entry" key={study.title} onClick={() => openStory(study)} aria-haspopup="dialog">
@@ -394,7 +394,7 @@ function Recommendations() {
       <div className="chapter-label micro"><span>05 / Testimonials</span></div>
       <h2 id="quotes-title">What they say</h2>
       <div className="quotes">
-        {testimonials.map(({ quote, name, role, source, photo }) => (
+        {testimonials.map(({ quote, name, role, photo }) => (
           <figure key={name}>
             <blockquote>&ldquo;{quote}&rdquo;</blockquote>
             <figcaption>
@@ -402,8 +402,6 @@ function Recommendations() {
                 <span className="avatar" aria-hidden="true">{name.split(" ").map(part => part[0]).join("")}</span>
               )}
               <div><strong>{name}</strong>{role}</div>
-              <a href={content.recommendationLinks[source]} target="_blank" rel="noreferrer"
-                aria-label={`View Tarang's ${source} profile`}>{source} <ArrowUpRightIcon /></a>
             </figcaption>
           </figure>
         ))}
@@ -429,7 +427,6 @@ function Connect() {
             <a key={label} href={href} target="_blank" rel="noreferrer">{label} <ArrowUpRightIcon /></a>
           ))}
           {whatsapp && <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRightIcon /></a>}
-          <span>Discord: <strong>{connect.discord}</strong></span>
         </div>
       </div>
     </section>

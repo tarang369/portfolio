@@ -160,10 +160,10 @@ h1 {
 }
 .button:hover { color: #000; background: var(--ice); }
 .resume { display: inline-flex; align-items: center; padding: 10px 0; gap: 8px; }
-.resume svg { width: 20px; height: 20px; }
 .resume:hover { color: var(--ice); }
-.resume svg, .contact-links svg, nav svg { transition: transform .3s; }
-.resume:hover svg, .contact-links a:hover svg, nav a:hover svg { transform: translate(3px, -3px); }
+.contact-links svg, nav svg { transition: transform .3s; }
+.contact-links a:hover svg { transform: translate(3px, -3px); }
+nav a:is(:hover,:focus-visible) svg { transform: scale(1.12); }
 .art {
   position: absolute;
   width: min(49vw, 78svh);
@@ -233,7 +233,7 @@ h1 {
 .words h2 { margin: .23em 0 .32em -.035em; }
 .statement .words { max-width: 48%; }
 .statement h2 { font-size: min(10vw, 16svh); max-width: 12ch; }
-.statement mark { color: var(--ice); background: linear-gradient(transparent 56%, #38e3eb29 56% 75%, transparent 75%); }
+.statement mark, #index-title mark { color: var(--ice); background: linear-gradient(transparent 56%, #38e3eb29 56% 75%, transparent 75%); }
 #capabilities { background: #0b0c0da8; padding: calc(var(--header) + 4svh) var(--pad) 12svh; }
 #capabilities h2 { white-space: nowrap; line-height: .9; margin: 3svh 0 6svh; }
 dl, dd { margin: 0; }
@@ -312,7 +312,7 @@ dl, dd { margin: 0; }
   width: max-content;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1px #aecbd23d;
+  -webkit-text-stroke: 1px #38e3eb47;
   font: 400 19vw/1 var(--font-display);
   text-transform: uppercase;
   pointer-events: none;
@@ -375,7 +375,7 @@ html:has(.reader[open]) { overflow: hidden; }
 .period { font-size: min(3.5vw, 7svh); color: #b4b7be; margin-bottom: 5svh; }
 .proof h2 { font-size: min(8.4vw, 14svh); }
 .products { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--silver); margin-top: 1.5em; font-size: clamp(14px, 1vw, 18px); }
-.products strong, .contact-links strong { color: var(--ice); }
+.products strong { color: var(--ice); }
 .recommendations { padding: calc(var(--header) + 3svh) var(--pad) 9svh; }
 .recommendations h2 { margin-top: .35em; }
 .quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 7svh; gap: 8svh 5vw; }
@@ -389,7 +389,6 @@ blockquote { font-size: clamp(17px, 1.36vw, 24px); line-height: 1.55; }
 figcaption { display: flex; align-items: center; gap: 10px; color: var(--silver); font-size: 13px; }
 .avatar { flex: none; width: 40px; height: 40px; object-fit: cover; display: grid; place-items: center; border-radius: 50%; background: #102427; color: #b8faff; font-weight: 700; }
 figcaption strong { display: block; font-size: 16px; color: var(--ice); }
-figcaption a { gap: 3px; flex-shrink: 0; margin-left: auto; }
 #connect {
   background: radial-gradient(ellipse 50% 75% at 9% 36%, #13171c, transparent);
   min-height: 100svh;

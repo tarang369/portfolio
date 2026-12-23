@@ -18,7 +18,7 @@ export const portfolioContent = {
     line: "I shape thoughtful digital experiences, built to last and grow.",
   },
   hero: {
-    support: "I help teams decide what's worth building, then turn complex ideas into products that feel simple to use.",
+    support: "I design and build digital products that solve real business problems and feel effortless to use.",
     stats: [["5", "Years"], ["15", "Projects"], ["10", "Clients"]],
     ctaPrimary: { label: "View work", href: "#work" },
   },
@@ -247,21 +247,16 @@ export const portfolioContent = {
       products: [["Kozo", "Film production"], ["UnPaniq", "Healthcare"], ["Brij", "Cinema"]],
     },
   ],
-  recommendationLinks: {
-    LinkedIn: "https://www.linkedin.com/in/tdev/",
-    Upwork: "https://www.upwork.com/freelancers/~014e618562c9a5e79e",
-  },
   testimonials: [
-    { quote: "As a Product designer, I have high expectations when it comes to translating designs into pixel-perfect, seamless user experiences, and Tarang consistently exceeds them.", name: "Yuvraj Thakur", role: "Product Manager", source: "LinkedIn" },
-    { quote: "Tarang created this dashboard in the most efficient way, which looked great both on the web and mobile…", name: "Abdullah S.", role: "Upwork client", source: "Upwork" },
-    { quote: "During his tenure in Sapio he worked on multiple projects with very strict deadlines but he performed extremely well even under pressure.", name: "Poonam Dhoot", role: "Manager / Data Engineer", source: "LinkedIn" },
-    { quote: "I have worked with Tarang Jain, he is amazing developer pays attention to detail, very hard working and good team player.", name: "Kritika Mehta", role: "Product Designer", source: "LinkedIn" },
-    { quote: "During my tenure of working with him at Sapio, he helped me understand a lot of things and grow as a developer and I can vouch that he is a nice and competent person to work with.", name: "Sakshi Ranka", role: "Front-end Developer", source: "LinkedIn" },
-    { quote: "Tarang stays up-to-date on the latest techniques in software development.", name: "Smitha N", role: "Manager", source: "LinkedIn" },
+    { quote: "As a Product designer, I have high expectations when it comes to translating designs into pixel-perfect, seamless user experiences, and Tarang consistently exceeds them.", name: "Yuvraj Thakur", role: "Product Manager" },
+    { quote: "Tarang created this dashboard in the most efficient way, which looked great both on the web and mobile…", name: "Abdullah S.", role: "Upwork client" },
+    { quote: "During his tenure in Sapio he worked on multiple projects with very strict deadlines but he performed extremely well even under pressure.", name: "Poonam Dhoot", role: "Manager / Data Engineer" },
+    { quote: "I have worked with Tarang Jain, he is amazing developer pays attention to detail, very hard working and good team player.", name: "Kritika Mehta", role: "Product Designer" },
+    { quote: "During my tenure of working with him at Sapio, he helped me understand a lot of things and grow as a developer and I can vouch that he is a nice and competent person to work with.", name: "Sakshi Ranka", role: "Front-end Developer" },
+    { quote: "Tarang stays up-to-date on the latest techniques in software development.", name: "Smitha N", role: "Manager" },
   ],
   connect: {
     title: "Let's build something.",
-    discord: "tarang._",
     email: "tdev.js@gmail.com",
   },
   socialLinks: [

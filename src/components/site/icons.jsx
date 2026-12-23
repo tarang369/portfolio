@@ -1,3 +1,12 @@
+export function ChatIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+      <path d="M3 4h18v13H10l-6 4v-4H3z" />
+      <path d="M7 9h10M7 12h6" />
+    </svg>
+  );
+}
+
 export function ArrowUpRightIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24">

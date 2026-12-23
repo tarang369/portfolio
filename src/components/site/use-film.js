@@ -126,9 +126,7 @@ function sceneTimeline(section, compact) {
         .from(frame.querySelector("h2"), { yPercent: 35, duration: .5, ease: "power2.out" }, enter + .13);
     }
 
-    const contour = frame.querySelector(".contours");
     const contributions = frame.querySelector(".contributions");
-    if (contour) timeline.fromTo(contour, { rotation: -24, scale: .82 }, { rotation: 36, scale: 1.2, duration: 1.3 }, enter);
     if (contributions) timeline.fromTo(contributions, { y: distance, opacity: .65 }, { y: 0, opacity: 1, duration: .65 }, enter);
   });
 
@@ -176,13 +174,30 @@ export default function useFilm(progress) {
         scrollTrigger: { trigger: "#capabilities dl", start: "top 96%", end: "top 52%", scrub: true },
       });
       const hero = document.getElementById("home");
+      const scene = document.querySelector(".scene");
       const syncHero = ({ progress: value }) => {
-        progress.current = value;
         hero.style.setProperty("--scroll", value);
+        if (compact) scene.style.setProperty("--transition", value);
       };
       ScrollTrigger.create({
         trigger: hero, start: "top top", end: "bottom top",
         onUpdate: syncHero, onRefresh: syncHero,
+      });
+
+      const syncSculpture = ({ progress: value }) => {
+        progress.current = value;
+      };
+      ScrollTrigger.create({
+        trigger: ".opening-story", start: "top top", end: "bottom bottom",
+        onUpdate: syncSculpture, onRefresh: syncSculpture,
+      });
+      gsap.fromTo(".ribbon", { xPercent: -4 }, {
+        xPercent: -52, ease: "none",
+        scrollTrigger: { trigger: "#projects", start: "top bottom", end: "bottom top", scrub: true },
+      });
+      gsap.from(".quotes figure", {
+        opacity: .25, y: 20, stagger: .08,
+        scrollTrigger: { trigger: ".quotes", start: "top 98%", end: "top 55%", scrub: true },
       });
 
       // Measure real line wraps before committing to a sticky layout.
@@ -254,6 +269,7 @@ export default function useFilm(progress) {
         clearIntro?.();
         clearWork?.();
         hero.style.removeProperty("--scroll");
+        scene.style.removeProperty("--transition");
         progress.current = 0;
       };
     });

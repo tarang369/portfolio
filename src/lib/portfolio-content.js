@@ -2,7 +2,7 @@ export const portfolioContent = {
   site: {
     name: "Tarang Jain",
     role: "Product Engineer",
-    location: "Mumbai",
+    location: "Mumbai, India",
     availability: "Available immediately",
   },
   navigation: [
@@ -18,31 +18,34 @@ export const portfolioContent = {
     line: "I shape thoughtful digital experiences, built to last and grow.",
   },
   hero: {
-    support: "I build software for the way people work, from trading dashboards to tools that keep entire facilities running.",
-    stats: [["5", "Years experience"], ["12", "Projects"], ["10", "Clients"]],
+    support: "I help teams solve business problems with software. I shape the idea, build the product and see it through launch.",
+    stats: [["5", "Years"], ["12", "Projects"], ["10", "Clients"]],
     ctaPrimary: { label: "View work", href: "#work" },
   },
   storyChapters: [
     {
-      headline: "Performance first",
-      body: "A visitor should see the work before they lose interest. For AMI, I prioritized the artwork in view and deferred the images and code needed further down the page.",
+      headline: "Clear design",
+      body: "I start with what someone needs to do. I map the steps, cut the detours and make the next action obvious.",
     },
     {
-      headline: "Clean, scalable code",
-      body: "At Punctualiti, we kept rebuilding the same controls for every module. I built a shared foundation for forms, tables and authentication so the team could ship new workflows faster.",
+      headline: "Solid engineering",
+      body: "I build for speed today and change tomorrow. That means fast load times, accessible interfaces and code the next engineer can confidently extend.",
     },
     {
-      headline: "Modern UI & UX",
-      body: "On ZebPay, traders needed to read live prices on a phone. I adapted the charts and tables so people could still compare values as the market moved.",
+      headline: "Focused delivery",
+      body: "I work with the team to define what success looks like, ship the smallest useful version and use real feedback to decide what comes next.",
     },
   ],
   toolkit: [
-    { label: "Frontend", tools: ["TypeScript", "JavaScript", "React", "Next.js", "Vue.js", "React Native"] },
-    { label: "UI & data", tools: ["Tailwind CSS", "shadcn/ui", "Emotion", "Redux", "Chart.js"] },
-    { label: "Backend", tools: ["Node.js", "Express", "GraphQL", "REST APIs"] },
-    { label: "Databases & CMS", tools: ["PostgreSQL", "MySQL", "Prisma", "Sanity"] },
-    { label: "AI tools", tools: ["Claude", "Codex"] },
+    { label: "Frontend", tools: ["React", "Next.js", "Vue.js", "React Native", "TypeScript", "JavaScript"] },
+    { label: "UI & state", tools: ["Tailwind CSS", "shadcn/ui", "Emotion", "Redux"] },
+    { label: "Visualization", tools: ["Chart.js", "D3.js"] },
+    { label: "Backend", tools: ["Node.js", "Express", "GraphQL", "REST APIs", "Prisma"] },
+    { label: "Databases", tools: ["PostgreSQL", "MySQL", "MongoDB"] },
+    { label: "CMS", tools: ["Sanity", "WordPress"] },
+    { label: "AI & automation", tools: ["Claude Code", "Codex", "Agentic AI workflows"] },
   ],
+  indexRibbon: "Frontend architecture",
   featured: ["Punctualiti", "ZebPay", "SocialStar", "ProApp", "ClaimSlate"],
   caseStudies: [
     {
@@ -197,7 +200,7 @@ export const portfolioContent = {
       period: "Dec 2025 - Present",
       role: "Product Engineer",
       company: "Freelance",
-      summary: "I build sales tools that let businesses manage their own content and follow up on inquiries. Alongside client work, I use Claude and Codex to prototype ideas and explore how to turn streaming AI responses into usable interfaces.",
+      summary: "I work directly with business owners to find where manual work slows them down. I design and build tools they can run themselves, from updating a product range to following up on a customer inquiry.",
     },
     {
       period: "Sep 2024 - Nov 2025",
@@ -235,17 +238,22 @@ export const portfolioContent = {
       products: "Kozo / Film production · UnPaniq / Healthcare · Brij / Cinema",
     },
   ],
+  recommendationLinks: {
+    LinkedIn: "https://www.linkedin.com/in/tdev/details/recommendations/",
+    Upwork: "https://www.upwork.com/freelancers/~014e618562c9a5e79e",
+  },
   testimonials: [
-    { quote: "During his tenure in Sapio he worked on multiple projects with very strict deadlines but he performed extremely well even under pressure.", name: "Poonam Dhoot", role: "Manager / Data Engineer" },
-    { quote: "I have worked with Tarang Jain, he is amazing developer pays attention to detail, very hard working and good team player.", name: "Kritika Mehta", role: "Product Designer" },
-    { quote: "During my tenure of working with him at Sapio, he helped me understand a lot of things and grow as a developer and I can vouch that he is a nice and competent person to work with.", name: "Sakshi Ranka", role: "Front-end Developer" },
-    { quote: "Tarang stays up-to-date on the latest techniques in software development.", name: "Smitha N", role: "Manager" },
+    { quote: "As a Product designer, I have high expectations when it comes to translating designs into pixel-perfect, seamless user experiences, and Tarang consistently exceeds them.", name: "Yuvraj Thakur", role: "Product Manager", source: "LinkedIn" },
+    { quote: "Tarang created this dashboard in the most efficient way, which looked great both on the web and mobile…", name: "Abdullah S.", role: "Dashboard client", source: "Upwork" },
+    { quote: "During his tenure in Sapio he worked on multiple projects with very strict deadlines but he performed extremely well even under pressure.", name: "Poonam Dhoot", role: "Manager / Data Engineer", source: "LinkedIn" },
+    { quote: "I have worked with Tarang Jain, he is amazing developer pays attention to detail, very hard working and good team player.", name: "Kritika Mehta", role: "Product Designer", source: "LinkedIn" },
+    { quote: "During my tenure of working with him at Sapio, he helped me understand a lot of things and grow as a developer and I can vouch that he is a nice and competent person to work with.", name: "Sakshi Ranka", role: "Front-end Developer", source: "LinkedIn" },
+    { quote: "Tarang stays up-to-date on the latest techniques in software development.", name: "Smitha N", role: "Manager", source: "LinkedIn" },
   ],
   connect: {
-    title: "Let's talk.",
-    description: "I'm available immediately for frontend and product engineering roles. I work remotely or with teams in Mumbai, especially on SaaS, dashboards and AI products.",
-    personal: "Outside work, I'm usually following Formula 1, watching Barcelona or looking for the next house music gig.",
-    formNote: "Tell me about the role or the workflow you want to improve.",
+    title: "Let's build something.",
+    description: "Have a problem to solve or a role in mind? Tell me what you're working on and where you need a hand.",
+    formNote: "I'll reply to the email you provide.",
     email: "tdev.js@gmail.com",
   },
   socialLinks: [

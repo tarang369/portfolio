@@ -7,7 +7,6 @@ import emailjs from "@emailjs/browser";
 const initialForm = {
   name: "",
   email: "",
-  company: "",
   message: "",
 };
 
@@ -44,6 +43,14 @@ export default function ContactForm({ contactEmail, note }) {
       return;
     }
 
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
+    if (!name || !message) {
+      setStatus({ tone: "warning", message: "Please enter your name and a message." });
+      return;
+    }
+
     setIsSubmitting(true);
     setStatus({
       tone: "idle",
@@ -55,11 +62,11 @@ export default function ContactForm({ contactEmail, note }) {
         serviceId,
         templateId,
         {
-          from_name: form.name,
-          from_email: form.email,
-          company: form.company,
-          message: form.message,
-          reply_to: form.email,
+          // Keep both the original portfolio template keys and the newer aliases.
+          name, email, message,
+          from_name: name,
+          from_email: email,
+          reply_to: email,
           to_email: contactEmail,
         },
         {
@@ -72,8 +79,7 @@ export default function ContactForm({ contactEmail, note }) {
         tone: "success",
         message: "Message sent. I'll get back to you soon.",
       });
-    } catch (error) {
-      console.error(error);
+    } catch {
       setStatus({
         tone: "error",
         message: "Your message could not be sent. Please use the Email link instead.",
@@ -111,24 +117,12 @@ export default function ContactForm({ contactEmail, note }) {
         />
       </label>
 
-      <label className="contact-field">
-        <span>Company</span>
-        <input
-          autoComplete="organization"
-          name="company"
-          onChange={handleChange}
-          placeholder="Company or project name"
-          type="text"
-          value={form.company}
-        />
-      </label>
-
       <label className="contact-field contact-field--message">
-        <span>What are you building?</span>
+        <span>Message</span>
         <textarea
           name="message"
           onChange={handleChange}
-          placeholder="The problem, the team, and what you want to change"
+          placeholder="What would you like to build or improve?"
           required
           rows="4"
           value={form.message}
@@ -141,7 +135,7 @@ export default function ContactForm({ contactEmail, note }) {
           disabled={isSubmitting}
           type="submit"
         >
-          {isSubmitting ? "Sending..." : "Send Inquiry"}
+          {isSubmitting ? "Sending..." : "Send message"}
         </button>
 
         <p

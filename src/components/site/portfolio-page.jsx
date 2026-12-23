@@ -117,20 +117,23 @@ function Navigation() {
   );
 }
 
-function LocalTime() {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" });
-    const tick = () => setTime(clock.format(new Date()));
-    tick();
-    const id = setInterval(tick, 10000);
-    return () => clearInterval(id);
-  }, []);
-  return <span>{site.location} &nbsp; / &nbsp; {time} IST</span>;
+function Sculpture({ progress }) {
+  const [ready, setReady] = useState(false);
+  return (
+    <div className="scene" aria-hidden="true">
+      <div className="art">
+        <div className="orbital">
+          {!ready && <div className="fallback">{Array.from({ length: 32 }, (_, i) => <i key={i} style={{ "--slice": i }} />)}</div>}
+          <HeroCanvas progress={progress} onReady={setReady} />
+        </div>
+        <span className="cross" /><span className="cross" />
+        <span className="cross" /><span className="cross" />
+      </div>
+    </div>
+  );
 }
 
-function Hero({ progress }) {
-  const [ready, setReady] = useState(false);
+function Hero() {
   return (
     <section id="home" className="hero">
       <div className="hero-copy">
@@ -156,17 +159,9 @@ function Hero({ progress }) {
           ))}
         </div>
       </div>
-      <div className="art" aria-hidden="true">
-        <div className="orbital">
-          {!ready && <div className="fallback"><i /><i /><i /></div>}
-          <HeroCanvas progress={progress} onReady={setReady} />
-        </div>
-        <span className="cross" /><span className="cross" />
-        <span className="cross" /><span className="cross" />
-      </div>
       <div className="hero-base micro">
         <a href="#identity"><span className="scroll-line" />Scroll to explore</a>
-        <LocalTime />
+        <span>{site.location}</span>
       </div>
     </section>
   );
@@ -193,11 +188,6 @@ function Identity() {
     <Chapter id="identity" count={storyChapters.length}>
       {storyChapters.map(({ headline, body }, i) => (
         <article className="frame statement" key={headline}>
-          <div className="contours" aria-hidden="true">
-            {Array.from({ length: 24 }, (_, j) => (
-              <i key={j} style={{ transform: `rotate(${j * (i + 1) * 3}deg) scale(${1 - j * .032})` }} />
-            ))}
-          </div>
           <div className="words">
             <div className="micro">How I work &nbsp; / &nbsp; {number(i)}</div>
             <h2>{headline}</h2>
@@ -213,7 +203,7 @@ function Toolkit() {
   return (
     <section id="capabilities" aria-labelledby="toolkit-title">
       <div className="micro">03 / Stack</div>
-      <h2 id="toolkit-title">My<br />toolkit</h2>
+      <h2 id="toolkit-title">My toolkit</h2>
       <dl>
         {toolkit.map(({ label, tools }) => (
           <div className="tool-row" key={label}>
@@ -275,7 +265,10 @@ function Work() {
       </section>
 
       <section id="projects" aria-labelledby="index-title">
-        <h2 id="index-title">Project index</h2>
+        <div className="index-heading">
+          <span className="ribbon" aria-hidden="true">{content.indexRibbon} / {content.indexRibbon} / {content.indexRibbon}</span>
+          <h2 id="index-title">Project index</h2>
+        </div>
         {caseStudies.map((study, i) => (
           <button className="index-entry" key={study.title} onClick={() => openStory(study)} aria-haspopup="dialog">
             <span className="micro">{number(i)}</span>
@@ -339,25 +332,19 @@ function Proof() {
 }
 
 function Recommendations() {
-  const [current, setCurrent] = useState(0);
-  const change = (delta) => setCurrent((index) => (index + delta + testimonials.length) % testimonials.length);
-
   return (
     <section id="testimonials" className="recommendations" aria-labelledby="quotes-title">
-      <div className="chapter-label micro">
-        <span>05 / Testimonials</span>
-        <div className="quote-controls">
-          <button type="button" aria-label="Previous recommendation" onClick={() => change(-1)}>&larr;</button>
-          {number(current)} / {number(testimonials.length - 1)}
-          <button type="button" aria-label="Next recommendation" onClick={() => change(1)}>&rarr;</button>
-        </div>
-      </div>
+      <div className="chapter-label micro"><span>05 / Testimonials</span></div>
       <h2 id="quotes-title">What they say</h2>
-      <div className="quotes" aria-live="polite" aria-atomic="true">
-        {testimonials.map(({ quote, name, role }, i) => (
-          <figure key={name} aria-hidden={i !== current}>
+      <div className="quotes">
+        {testimonials.map(({ quote, name, role, source }) => (
+          <figure key={name}>
             <blockquote>&ldquo;{quote}&rdquo;</blockquote>
-            <figcaption>{name} / {role}</figcaption>
+            <figcaption>
+              <div><strong>{name}</strong>{role}</div>
+              <a href={content.recommendationLinks[source]} target="_blank" rel="noreferrer"
+                aria-label={`View ${name}'s recommendation on ${source}`}>{source} <ArrowUpRightIcon /></a>
+            </figcaption>
           </figure>
         ))}
       </div>
@@ -372,7 +359,9 @@ function Connect() {
         <div className="availability micro"><i /> {site.availability}</div>
         <h2>{connect.title}</h2>
         <p>{connect.description}</p>
-        <p className="personal">{connect.personal}</p>
+      </div>
+      <div>
+        <ContactForm contactEmail={email} note={connect.formNote} />
         <div className="contact-links">
           <a href={`mailto:${email}`}>Email <ArrowUpRightIcon /></a>
           {content.socialLinks.map(({ href, label }) => (
@@ -381,7 +370,6 @@ function Connect() {
           {whatsapp && <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRightIcon /></a>}
         </div>
       </div>
-      <ContactForm contactEmail={email} note={connect.formNote} />
       <footer>
         <span>{site.name} / {site.role}</span>
         <a href="#home">Back to top <ArrowDownIcon /></a>
@@ -398,8 +386,13 @@ export default function PortfolioPage() {
       <Intro />
       <Navigation />
       <main>
-        <Hero progress={progress} />
-        <Identity />
+        <div className="opening-story">
+          <Sculpture progress={progress} />
+          <div className="story-body">
+            <Hero />
+            <Identity />
+          </div>
+        </div>
         <Work />
         <Toolkit />
         <Proof />

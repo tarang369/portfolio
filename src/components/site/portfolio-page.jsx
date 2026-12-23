@@ -134,6 +134,8 @@ function Sculpture({ progress }) {
 }
 
 function Hero() {
+  const aboutDialog = useRef(null);
+  const { about } = content;
   return (
     <section id="home" className="hero">
       <div className="hero-copy">
@@ -145,7 +147,13 @@ function Hero() {
             </span>
           ))}
         </h1>
-        <p>{hero.support}</p>
+        <p>
+          {hero.support}{" "}
+          <button type="button" className="about-link" aria-haspopup="dialog"
+            onClick={() => aboutDialog.current.showModal()}>
+            {about.label} <ArrowUpRightIcon />
+          </button>
+        </p>
         <div className="actions">
           <motion.a className="button" href={hero.ctaPrimary.href}
             whileHover={{ y: -4 }} whileTap={{ scale: .96 }}>
@@ -163,6 +171,21 @@ function Hero() {
         <a href="#identity"><span className="scroll-line" />Scroll to explore</a>
         <span>{site.location}</span>
       </div>
+      <dialog ref={aboutDialog} className="reader about" aria-labelledby="about-title" data-lenis-prevent="">
+        <div className="reader-bar">
+          <span className="micro">{about.label}</span>
+          <form method="dialog"><button>Close &times;</button></form>
+        </div>
+        <article>
+          <div>
+            <div className="micro">{site.role} / {site.location}</div>
+            <h2 id="about-title">{site.name}</h2>
+            {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+          <Image src={about.portrait} alt={site.name} width={1280} height={960}
+            sizes="(max-width: 800px) 90vw, 620px" />
+        </article>
+      </dialog>
     </section>
   );
 }
@@ -203,10 +226,7 @@ function Toolkit() {
   return (
     <section id="capabilities" aria-labelledby="toolkit-title">
       <div className="micro">03 / Stack</div>
-      <div className="toolkit-intro">
-        <h2 id="toolkit-title">My toolkit</h2>
-        <p>{content.toolkitNote}</p>
-      </div>
+      <h2 id="toolkit-title">My toolkit</h2>
       <dl>
         {toolkit.map(({ label, tools }) => (
           <div className="tool-row" key={label}>

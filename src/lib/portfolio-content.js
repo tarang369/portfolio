@@ -18,9 +18,17 @@ export const portfolioContent = {
     line: "I shape thoughtful digital experiences, built to last and grow.",
   },
   hero: {
-    support: "I help teams solve business problems with software. I shape the idea, build the product and see it through launch.",
+    support: "I help teams decide what's worth building, then turn complex ideas into products that feel simple to use.",
     stats: [["5", "Years"], ["12", "Projects"], ["10", "Clients"]],
     ctaPrimary: { label: "View work", href: "#work" },
+  },
+  about: {
+    label: "More about me",
+    portrait: "/tarang-jain.webp",
+    paragraphs: [
+      "I started in frontend because I love the detail that goes into a good interface. These days, I like being in the room early enough to ask who we're building for and what would make their day easier.",
+      "When ProApp needed help getting its mobile app ready for launch, I picked up React Native. I went on to build the interactive stories feature that shipped with the app. That's how I like to work: find the gap, learn what's needed and see it through.",
+    ],
   },
   storyChapters: [
     {
@@ -36,7 +44,6 @@ export const portfolioContent = {
       body: "I work with the team to define what success looks like, ship the smallest useful version and use real feedback to decide what comes next.",
     },
   ],
-  toolkitNote: "I use AI to prototype and compare ideas quickly. I make the calls on design, architecture and what ships.",
   toolkit: [
     { label: "Frontend", tools: ["React", "Next.js", "Vue.js", "React Native", "TypeScript", "JavaScript"] },
     { label: "UI & state", tools: ["Tailwind CSS", "shadcn/ui", "Emotion", "Redux"] },

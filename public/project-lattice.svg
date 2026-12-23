@@ -1,27 +1,38 @@
-<svg width="1400" height="1100" viewBox="0 0 1400 1100" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1400" height="1100" rx="60" fill="#071018"/>
-  <rect x="56" y="56" width="1288" height="988" rx="34" stroke="#8DDDFF" stroke-opacity="0.2"/>
-  <circle cx="1128" cy="270" r="170" fill="url(#paint0_radial)" fill-opacity="0.9"/>
-  <circle cx="310" cy="264" r="124" fill="#23313D"/>
-  <rect x="164" y="160" width="504" height="760" rx="32" fill="#0B1824"/>
-  <rect x="704" y="160" width="520" height="760" rx="32" fill="#0B1824"/>
-  <rect x="206" y="220" width="170" height="18" rx="9" fill="#8DDDFF"/>
-  <rect x="206" y="254" width="290" height="12" rx="6" fill="#45667C"/>
-  <rect x="206" y="338" width="420" height="522" rx="26" fill="#0E2233"/>
-  <rect x="764" y="222" width="160" height="18" rx="9" fill="#F6C693"/>
-  <rect x="764" y="258" width="246" height="12" rx="6" fill="#45667C"/>
-  <circle cx="966" cy="492" r="148" stroke="#8DDDFF" stroke-width="2" stroke-dasharray="12 12"/>
-  <circle cx="966" cy="492" r="92" fill="#0F2131"/>
-  <path d="M892 492H1040" stroke="#8DDDFF" stroke-width="12" stroke-linecap="round"/>
-  <path d="M966 418V566" stroke="#F6C693" stroke-width="12" stroke-linecap="round"/>
-  <circle cx="966" cy="492" r="28" fill="#8DDDFF"/>
-  <rect x="760" y="720" width="420" height="88" rx="22" fill="#10283B"/>
-  <text x="164" y="968" fill="#F1F7FB" font-family="Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2">AI WORKSPACE</text>
-  <text x="164" y="1024" fill="#91AFC4" font-family="Arial, sans-serif" font-size="28" letter-spacing="4">SALES INTELLIGENCE / GUIDED STATES / MOTION SYSTEMS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" fill="none">
   <defs>
-    <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1128 270) rotate(90) scale(170)">
-      <stop stop-color="#F6C693"/>
-      <stop offset="1" stop-color="#071018" stop-opacity="0"/>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" stroke="#abc6de" stroke-opacity=".12"/>
+    </pattern>
+    <radialGradient id="back">
+      <stop stop-color="#202c3a"/><stop offset="1" stop-color="#090c10"/>
     </radialGradient>
+    <linearGradient id="metal" x2=".7" y2="1">
+      <stop stop-color="#f4f9ff"/><stop offset=".35" stop-color="#52637b"/>
+      <stop offset=".65" stop-color="#1a2635"/><stop offset="1" stop-color="#8da5c1"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#b9eeff" stop-opacity=".6"/><stop offset="1" stop-color="#7bbaff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="point">
+      <circle r="64" fill="url(#glow)"/>
+      <circle r="20" stroke="#aedcff"/><circle r="7" fill="#f1fcff"/>
+    </g>
   </defs>
+  <path fill="url(#back)" d="M0 0H960V720H0z"/>
+  <path fill="url(#grid)" d="M0 0H960V720H0z"/>
+  <g stroke="url(#metal)" stroke-width="2">
+    <circle cx="480" cy="360" r="288"/>
+    <circle cx="480" cy="360" r="247" stroke-dasharray="1 9" stroke-width="30"/>
+    <circle cx="480" cy="360" r="185"/>
+    <circle cx="480" cy="360" r="152" stroke-dasharray="2 6"/>
+  </g>
+  <path stroke="#87bde6" stroke-dasharray="3 7" d="M480 0V720M0 360H960"/>
+  <path stroke="#86bfe6" d="M0 188H136L308 360M960 532H824L652 360"/>
+  <g stroke="url(#metal)" stroke-width="5" id="signal">
+    <path d="M-10 360H40m12-10v20m12-36v52m12-82v112m12-94v76m12-58v40m12-68v96m12-132v168m12-123v78m12-52v26m12-17v8m12-26v44m12-32v20m12-30v40m12-70v100m12-88v76m12-48v20m12-17v14m12-10v6m12-32v58m12-81v104m12-91v78m12-52v26m12-17v8m12-26v44m12-32v20m12-30v40m12-70v100m12-88v76m12-48v20m12-17v14m12-10v6"/>
+  </g>
+  <use href="#signal" transform="translate(960 0) scale(-1 1)"/>
+  <circle cx="480" cy="360" r="140" fill="url(#glow)"/>
+  <path stroke="white" stroke-width="6" stroke-linecap="round" d="M400 338v44m16-83v122m16-64v6m16-28v50m16-118v186m16-159v132m16-102v72m16-57v42m16-75v108m16-87v66m16-47v14"/>
+  <use href="#point" x="192" y="360"/><use href="#point" x="768" y="360"/>
 </svg>

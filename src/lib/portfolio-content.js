@@ -2,312 +2,277 @@ export const portfolioContent = {
   site: {
     name: "Tarang Jain",
     role: "Product Engineer",
-    location: "India / Remote",
-    availability: "Available for products that need sharper execution",
+    location: "Mumbai",
+    availability: "Available immediately",
   },
   navigation: [
-    {
-      href: "#identity",
-      label: "Identity",
-    },
-    {
-      href: "#capabilities",
-      label: "Capabilities",
-    },
-    {
-      href: "#work",
-      label: "Work",
-    },
-    {
-      href: "#proof",
-      label: "Proof",
-    },
-    {
-      href: "#connect",
-      label: "Connect",
-    },
+    { href: "#identity", label: "About" },
+    { href: "#capabilities", label: "Engineering" },
+    { href: "#work", label: "Work" },
+    { href: "#proof", label: "Experience" },
+    { href: "#connect", label: "Let's talk" },
   ],
   hero: {
-    eyebrow: "Product Engineer / Scroll Story",
-    headline: "I build products when the path is still unclear.",
-    support:
-      "I turn business intent into operating software, premium interfaces, and systems that help teams move with more conviction.",
-    ctaPrimary: {
-      label: "Enter The Work",
-      href: "#work",
-    },
-    ctaSecondary: {
-      label: "Open Resume",
-    },
-    stats: [
-      {
-        value: "0->1",
-        label: "Products shaped through launch pressure",
-      },
-      {
-        value: "Fast",
-        label: "Decisions clarified before delivery drifts",
-      },
-      {
-        value: "Sharp",
-        label: "Execution with design and product judgment",
-      },
-    ],
-    filmStrip: [
-      "Business intent into product surfaces",
-      "Ambiguity into operating clarity",
-      "Design-sensitive engineering",
-      "Motion with authority",
-      "Built to move teams forward",
-    ],
-    sideNote: "Black-led. High contrast. Built like a statement, not a template.",
+    headline: ["Product", "Engineer"],
+    support: "I'm Tarang, a frontend engineer in Mumbai. I've spent five years building products for facility teams, traders and design students.",
+    ctaPrimary: { label: "View work", href: "#work" },
+    ctaSecondary: { label: "Resume", fallback: "Request resume" },
   },
   storyChapters: [
     {
-      eyebrow: "Identity",
-      headline: "I do not wait for perfect requirements.",
-      body:
-        "I like the messy stage where the brief is still forming, the tradeoffs are still blurry, and the team needs someone who can make the product more real with every pass.",
+      eyebrow: "My approach",
+      headline: "Learn the business.",
+      body: "Before I built screens for ClaimSlate, I had to understand litigation funding. What does a funder need to see? What can someone applying for funding reasonably provide?",
     },
     {
-      eyebrow: "Positioning",
-      headline: "I care about traction, not just implementation.",
-      body:
-        "The code matters. The interface matters. But what matters most is whether the product becomes easier to understand, easier to trust, and easier to move forward with.",
+      eyebrow: "Product judgment",
+      headline: "Question the brief.",
+      body: "A retailer asked for a faster catalog. I also wanted to know what happened after someone picked a product. That conversation led to a better way to handle inquiries.",
     },
     {
-      eyebrow: "Operating Style",
-      headline: "Product engineer means I shape, decide, and build.",
-      body:
-        "I pressure-test ideas, structure the experience, align the details, and ship the work without hiding behind process or waiting for someone else to create clarity first.",
-    },
-    {
-      eyebrow: "Bias",
-      headline: "I build with direction.",
-      body:
-        "Strong products need sharp hierarchy, confident motion, and decisions that feel intentional. I want the work to feel authored, not assembled.",
+      eyebrow: "Ownership",
+      headline: "Own the release.",
+      body: "At SocialStar, there were two of us on engineering. I learned to take a feature from the database schema to the interface and deploy it myself.",
     },
   ],
   capabilityBeats: [
     {
-      label: "Product Thinking",
-      headline: "Translate business goals into surfaces people can act through.",
-      body:
-        "I shape requirements into usable flows, align interface decisions with business pressure, and keep the product moving toward an outcome instead of feature sprawl.",
-      tools: ["Discovery framing", "Flow architecture", "Feature shaping", "Priority clarity"],
+      label: "Frontend architecture",
+      headline: "Build on shared ground.",
+      body: "I give teams a starting point for each new module. Authentication, layouts and filters work from day one. The team can focus on what makes this workflow different.",
+      tools: ["React", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
     },
     {
-      label: "Frontend Systems",
-      headline: "Build interfaces that hold up when the product gets larger.",
-      body:
-        "I create foundations that stay fast, coherent, and reusable without sanding off the character of the product.",
-      tools: ["Next.js", "React", "Component systems", "Performance tuning"],
+      label: "Role-based access",
+      headline: "Design for each role.",
+      body: "At Punctualiti, I used backend permissions to keep navigation, routes and actions consistent for each user and site. The server enforced access.",
+      tools: ["Redux Toolkit", "REST APIs", "RBAC"],
     },
     {
-      label: "Motion Direction",
-      headline: "Use movement to direct attention, confidence, and meaning.",
-      body:
-        "Motion is part of the product language. It should explain state, add tension, and make the work feel resolved instead of static.",
-      tools: ["GSAP", "Framer Motion", "Three.js", "Scroll choreography"],
+      label: "Data and dashboards",
+      headline: "Make numbers useful.",
+      body: "A trader checks a moving market. A producer checks spending against a budget. I design the hierarchy of charts and tables around the decision someone needs to make.",
+      tools: ["React", "Vue.js", "Chart.js", "Emotion"],
     },
     {
-      label: "AI-Accelerated Delivery",
-      headline: "Move faster without letting the work become generic.",
-      body:
-        "I use AI to compress iteration time, but the taste, the decisions, and the product judgment stay deliberate.",
-      tools: ["Agent workflows", "Rapid prototyping", "Prompt systems", "Faster implementation loops"],
+      label: "Full-stack development",
+      headline: "Follow the data.",
+      body: "I work across the interface, the API and the database. When a feature changes, I can trace what that means all the way back to the schema.",
+      tools: ["Node.js", "GraphQL", "Prisma", "PostgreSQL"],
     },
   ],
+  // Set poster to an approved public image path. The diagram stays until then.
   caseStudies: [
     {
-      category: "Revenue Operations / B2B SaaS",
-      title: "Command Center For Revenue Operations",
-      poster: "/project-command.svg",
-      posterAlt: "Abstract brutalist poster for a revenue operations command center",
-      summary:
-        "A fragmented internal workflow became one operating layer built for faster commercial decisions.",
+      title: "Punctualiti",
+      category: "Facility management / CMMS",
+      credit: "Frontend Developer · 2024 to 2025",
+      url: "https://punctualiti.com/",
+      poster: null,
+      summary: "Modernizing a facility management platform while building its next modules.",
+      diagram: ["Shared foundation", "Client and site rules", "Role-specific views"],
       beats: [
-        {
-          label: "Context",
-          text: "The team was managing approvals, reporting, and action loops across too many disconnected surfaces.",
-        },
-        {
-          label: "Challenge",
-          text: "Important decisions were getting delayed because no single view made urgency, ownership, or next action obvious enough.",
-        },
-        {
-          label: "Intervention",
-          text: "I restructured the experience around decision moments, built a cleaner dashboard system, and made hierarchy do more of the operational work.",
-        },
-        {
-          label: "Outcome",
-          text: "The product became faster to scan, easier to trust, and better aligned to how the business actually moved.",
-        },
+        { label: "The migration", text: "We were moving a facility management platform from EJS to Next.js. Even in the new codebase, teams rebuilt the same screens and controls for every module." },
+        { label: "The decision", text: "I built a shared foundation for sign-in, dashboards, tables, filters, forms and API calls. Developers could start with the business rules." },
+        { label: "The difference", text: "One frontend now adapted to the client, physical site and user role. We delivered new modules faster and made the interface more consistent." },
       ],
-      outcomes: [
-        "42% faster handoff time",
-        "3 disconnected workflows merged",
-        "Launch-ready in 8 weeks",
+      details: [
+        { label: "A platform with two priorities", text: "I joined client conversations, estimated work and helped the founder and designers balance individual requests with the direction of the product. We had to keep shipping while replacing the legacy interface." },
+        { label: "What belonged in the foundation", text: "Help Desk, Daily Task, meeting records and Document Center needed familiar controls. I standardized those patterns with the design team and kept custom components inside the modules that needed them." },
+        { label: "One example: facility handovers", text: "The first module I owned end to end was handover and takeover. Two sites could need entirely different fields, steps and validation. Our form builder read those rules from the backend, so a new checklist didn't mean a frontend rewrite." },
+        { label: "From a calendar to the records", text: "I worked with the founder and designers on how to display counts and use color on the calendar. Selecting a date connected the numbers to the records in the table. The updated interface also improved load times and accessibility." },
       ],
-      stack: ["Next.js", "TypeScript", "Design systems", "Analytics"],
+      stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Redux Toolkit", "Chart.js"],
     },
     {
-      category: "Applied AI / Operator Experience",
-      title: "Sales Intelligence Copilot",
-      poster: "/project-lattice.svg",
-      posterAlt: "Abstract brutalist poster for an AI sales intelligence workspace",
-      summary:
-        "An impressive AI concept became a calmer, more useful operator workflow built around trust and guided action.",
+      title: "AMI",
+      category: "AI content creation",
+      credit: "Frontend Developer at ALLPS · 2023",
+      poster: null,
+      summary: "From a written scene to a visual draft.",
+      diagram: ["Scene description", "Visual draft", "Creative review"],
       beats: [
-        {
-          label: "Context",
-          text: "The product had strong AI capability but the user experience felt noisy, technical, and hard to adopt inside day-to-day sales work.",
-        },
-        {
-          label: "Challenge",
-          text: "Without stronger state clarity, the system felt clever without feeling operationally dependable.",
-        },
-        {
-          label: "Intervention",
-          text: "I cut interface clutter, introduced guided flow states, and used motion to make the system's logic easier to follow.",
-        },
-        {
-          label: "Outcome",
-          text: "The experience felt less like prompting software and more like an actual decision-support surface.",
-        },
+        { label: "One platform, two audiences", text: "A manga artist could describe a scene and see a first draft. Architects and interior designers could describe a space and explore how it might look." },
+        { label: "The interface", text: "I built the AMI dashboard for manga creators and two marketing sites, each showing the same technology through a different creative use case." },
+        { label: "The trade-off", text: "Artwork had to take center stage without slowing down the first visit. I optimized images, deferred offscreen content and split the code to improve load times." },
       ],
-      outcomes: [
-        "Sharper onboarding path",
-        "Higher confidence in output review",
-        "Less hesitation across early testers",
+      details: [
+        { label: "Working directly with the client", text: "I worked with the client and their designer to translate the layouts into responsive pages. We reviewed the implementation together and refined how the illustrations and architectural renders fitted smaller screens." },
       ],
-      stack: ["Next.js", "LLM orchestration", "Motion systems", "Email workflows"],
+      stack: ["Next.js", "React", "JavaScript", "Tailwind CSS", "REST APIs"],
     },
     {
-      category: "Operations / Visibility Layer",
-      title: "Logistics Visibility Interface",
-      poster: "/project-pulse.svg",
-      posterAlt: "Abstract brutalist poster for a logistics visibility interface",
-      summary:
-        "A dense operational surface was reframed into a clearer control layer for teams working under response pressure.",
+      title: "SocialStar",
+      category: "Employee engagement / B2B SaaS",
+      credit: "Full Stack Developer · 2020 to 2022",
+      url: "https://socialstar.co/",
+      poster: null,
+      summary: "Two engineers. One platform. 6,000 employees.",
+      diagram: ["Launch a campaign", "Share participation", "Earn rewards"],
       beats: [
-        {
-          label: "Context",
-          text: "Operators were processing too much information before they could identify what actually mattered right now.",
-        },
-        {
-          label: "Challenge",
-          text: "The interface carried data, but it did not carry urgency, confidence, or momentum well enough.",
-        },
-        {
-          label: "Intervention",
-          text: "I rebuilt the experience around state clarity, urgency grouping, and compact visual rhythm so the product became easier to act through.",
-        },
-        {
-          label: "Outcome",
-          text: "The system became more useful under pressure and the interface started behaving like an operational tool, not a data dump.",
-        },
+        { label: "Two engineers", text: "A senior engineer and I built SocialStar from scratch. Companies ran social impact campaigns. Employees joined, shared their work on a feed and earned rewards." },
+        { label: "Across the stack", text: "I designed database schemas, built GraphQL APIs and developed the campaign, profile, feed and rewards interfaces. I deployed features independently." },
+        { label: "6,000 employees / 15+ organizations", text: "Companies needed different combinations of features. We used feature flags to give each organization its own experience while maintaining one application." },
       ],
-      outcomes: [
-        "Faster issue recognition",
-        "Cleaner state management patterns",
-        "More confident team-wide usage",
+      details: [
+        { label: "The lesson I kept", text: "With a senior engineer guiding me, I learned to research a problem on my own, decide how to implement a feature and follow it into production. I could see how a decision in the database affected the employee using the app." },
       ],
-      stack: ["React", "Operational UI", "System architecture", "Realtime thinking"],
+      stack: ["React", "Next.js", "TypeScript", "GraphQL", "Apollo", "Prisma", "PostgreSQL"],
+    },
+    {
+      title: "ProApp",
+      category: "Mobile learning / EdTech",
+      credit: "Frontend Developer at ProCreator · 2022",
+      url: "https://www.proapp.design/",
+      poster: null,
+      summary: "From learning React Native to shipping a reusable library.",
+      diagram: ["Onboarding", "Course screens", "Interactive stories"],
+      beats: [
+        { label: "A change of platform", text: "I joined ProCreator to build web products. When ProApp needed help preparing its mobile design academy for launch, I picked up React Native." },
+        { label: "The learning experience", text: "I built onboarding and course screens, managed state with Redux and connected the mobile interface to the course APIs." },
+        { label: "From prototype to product", text: "I researched and prototyped interactive stories, then packaged the module as an internal React Native library. The team integrated it into ProApp." },
+      ],
+      details: [
+        { label: "Why a library?", text: "The team needed to control ads and how learners interacted with stories. Packaging those behaviors together gave the app a reusable implementation rather than tying it to one screen." },
+      ],
+      stack: ["React Native", "JavaScript", "Redux", "REST APIs"],
+    },
+    {
+      title: "ZebPay",
+      category: "Fintech / Cryptocurrency",
+      credit: "Frontend Developer at ProCreator · 2022",
+      poster: null,
+      summary: "Making live financial data readable on a smaller screen.",
+      diagram: ["Live market data", "Charts and tables", "Responsive layouts"],
+      beats: [
+        { label: "The brief", text: "ZebPay asked ProCreator to redesign its existing trading dashboard. I translated the design team's work into Next.js components styled with Emotion." },
+        { label: "Live data", text: "I integrated live market data into the charts and tables. Unlike a static design, the dashboard had to stay readable as values changed." },
+        { label: "Smaller screens", text: "I adapted dense charts and tables for narrow viewports while preserving the visual hierarchy of the desktop design." },
+      ],
+      details: [],
+      stack: ["Next.js", "React", "JavaScript", "Emotion"],
+    },
+  ],
+  archive: [
+    {
+      title: "Hardware catalog",
+      category: "Retail / Lead automation",
+      credit: "Freelance · Furniture hardware and building materials",
+      poster: null,
+      summary: "From a product page to a WhatsApp inquiry in one click.",
+      details: [
+        { label: "The proposal", text: "A retailer of hinges, furniture fittings and plywood had a slow WordPress site that was difficult to update. I proposed a move to Next.js and Sanity and handled the migration from start to finish." },
+        { label: "A catalog the shop can manage", text: "I set up products and categories in Sanity and built individual product pages in Next.js. The shop could update its own listings without asking a developer." },
+        { label: "Beyond the catalog", text: "Each product page opens WhatsApp with the item details already in the message. I also proposed and implemented lead capture with Meta and WhatsApp Business so the shop could follow up on inquiries." },
+      ],
+      stack: ["Next.js", "Sanity CMS", "Meta", "WhatsApp Business"],
+    },
+    {
+      title: "ClaimSlate",
+      category: "Litigation funding / Australia",
+      credit: "Frontend Developer at ProCreator · 2022",
+      poster: null,
+      summary: "Turning a legal funding request into a guided submission.",
+      details: [
+        { label: "Understanding the process", text: "I researched how litigation funding works before building the application flow. People had to describe their case, provide their details and give a potential funder enough information to evaluate the request." },
+        { label: "The application", text: "I worked on case submissions, questionnaires, document and image uploads, and follow-up questions. I connected the frontend to backend APIs and built marketing pages explaining the service." },
+      ],
+      stack: ["Next.js", "React", "JavaScript", "REST APIs"],
+    },
+    {
+      title: "Kozo",
+      category: "Film production / Budgeting",
+      credit: "Full Stack Developer at Binary Numbers · 2019 to 2020",
+      poster: null,
+      summary: "Helping film crews compare production spend with the budget.",
+      details: [
+        { label: "My contribution", text: "I learned Vue.js to work on an existing production finance platform. I built dashboard forms, tables and grid views for teams to set budgets, record expenses and track their spending." },
+      ],
+      stack: ["Vue.js", "JavaScript", "REST APIs"],
+    },
+    {
+      title: "UnPaniq",
+      category: "Healthcare",
+      credit: "Full Stack Developer at Binary Numbers · 2019 to 2020",
+      poster: null,
+      summary: "My first steps beyond the frontend.",
+      details: [
+        { label: "My contribution", text: "UnPaniq let people record their symptoms. I worked primarily on the React dashboard and contributed to the Express APIs and MySQL database behind it." },
+      ],
+      stack: ["React", "Node.js", "Express", "MySQL"],
+    },
+    {
+      title: "Brij Cinema",
+      category: "Cinema management",
+      credit: "Frontend maintenance at Binary Numbers · 2019 to 2020",
+      poster: null,
+      summary: "Maintaining a cinema management dashboard.",
+      details: [
+        { label: "My contribution", text: "I supported the team maintaining Brij's existing Vue.js application. I investigated reported issues, fixed dashboard bugs and corrected interface inconsistencies." },
+      ],
+      stack: ["Vue.js", "JavaScript"],
     },
   ],
   experienceItems: [
     {
-      period: "2024 - Present",
-      role: "Independent Product Engineer",
-      company: "Selected client and product engagements",
-      summary:
-        "Partnering with teams that need stronger product direction, sharper interfaces, and faster movement from rough idea to real release.",
-      highlights: [
-        "Led product shaping alongside implementation",
-        "Built premium marketing and app surfaces in Next.js",
-        "Improved design-to-code quality without slowing momentum",
-      ],
+      period: "Dec 2025 - Present",
+      role: "Product Engineer",
+      company: "Freelance",
+      summary: "I delivered a furniture hardware catalog with a CMS and WhatsApp inquiries. For a manufacturer, I redesigned the website so the sales team could present products in person without carrying printed brochures.",
+      highlights: ["WordPress to Next.js and Sanity", "Meta and WhatsApp Business"],
     },
     {
-      period: "2022 - 2024",
-      role: "Product-Focused Frontend Engineer",
-      company: "Studio and agency-style delivery",
-      summary:
-        "Worked across multiple products where the expectation was not just clean delivery, but stronger judgment around interface quality and user flow.",
-      highlights: [
-        "Turned rough requirements into launchable flows",
-        "Built reusable UI foundations across products",
-        "Balanced polish with delivery pressure",
-      ],
+      period: "Sep 2024 - Nov 2025",
+      role: "Frontend Developer",
+      company: "Punctualiti",
+      summary: "I led frontend work across multiple modules during the move from EJS to Next.js. I worked with the founder and designers on the new interface and coordinated delivery with backend and DevOps teams.",
+      highlights: ["Client requirements and delivery estimates", "Mentoring junior engineers and designers"],
     },
     {
-      period: "2020 - 2022",
-      role: "Full Stack Engineer",
-      company: "Startup and delivery environments",
-      summary:
-        "Built across the stack while sharpening the instinct for what businesses actually need from software beyond technical completion.",
-      highlights: [
-        "Worked end-to-end across frontend and backend",
-        "Handled shifting scope without losing rhythm",
-        "Built confidence in shipping under uncertainty",
-      ],
+      period: "Jun 2023 - Aug 2023",
+      role: "Frontend Developer",
+      company: "ALLPS",
+      summary: "I worked directly with an international client and their designer on an AI creation platform for manga artists, architects and interior designers.",
+      highlights: ["AMI dashboard and two marketing sites", "Responsive layouts and image optimization"],
+    },
+    {
+      period: "Apr 2022 - Oct 2022",
+      role: "Frontend Developer",
+      company: "ProCreator",
+      summary: "I implemented a trading dashboard and litigation funding workflows on the web, then learned React Native to help the mobile team launch ProApp.",
+      highlights: ["ProApp / Mobile learning", "ZebPay / Fintech", "ClaimSlate / Legal tech"],
+    },
+    {
+      period: "Nov 2020 - Mar 2022",
+      role: "Full Stack Developer",
+      company: "SocialStar",
+      summary: "A senior engineer and I built the platform from the ground up. I took features from database design to production deployment for a product used by 6,000 employees.",
+      highlights: ["Two-person engineering team", "15+ organizations on one platform"],
+    },
+    {
+      period: "Oct 2019 - Oct 2020",
+      role: "Full Stack Developer",
+      company: "Binary Numbers",
+      summary: "I joined as an intern and moved into a full-time role within 15 days. Within six months I was working across the stack, adding Node.js, Express and MySQL to my frontend work.",
+      highlights: ["Kozo / Film production", "UnPaniq / Healthcare", "Brij / Cinema management"],
     },
   ],
   testimonials: [
-    {
-      quote:
-        "He brings product sense into engineering conversations, which changes the quality of what gets shipped.",
-      name: "Aarav Mehta",
-      role: "Product Lead, SaaS",
-    },
-    {
-      quote:
-        "Tarang is strongest when the brief is still messy. He creates clarity, then moves with conviction.",
-      name: "Nikita Rao",
-      role: "Design Director",
-    },
-    {
-      quote:
-        "You can trust him with a high-visibility surface. The work feels sharp, thoughtful, and commercially aware.",
-      name: "Rahul Sethi",
-      role: "Founder, Product Studio",
-    },
+    { quote: "During his tenure in Sapio he worked on multiple projects with very strict deadlines but he performed extremely well even under pressure.", name: "Poonam Dhoot", role: "Manager / Data Engineer" },
+    { quote: "I have worked with Tarang Jain, he is amazing developer pays attention to detail, very hard working and good team player.", name: "Kritika Mehta", role: "Product Designer" },
+    { quote: "During my tenure of working with him at Sapio, he helped me understand a lot of things and grow as a developer and I can vouch that he is a nice and competent person to work with.", name: "Sakshi Ranka", role: "Front-end Developer" },
+    { quote: "Tarang stays up-to-date on the latest techniques in software development.", name: "Smitha N", role: "Manager" },
   ],
   connect: {
-    eyebrow: "Let's Connect",
-    title: "If the product matters, the brief can start imperfect.",
-    description:
-      "I'm most useful when a team needs product judgment, strong interface execution, and someone who can move the work forward without waiting for ideal conditions.",
-    availability: [
-      "0->1 product surfaces",
-      "Portfolio and launch sites with direction",
-      "Design-sensitive frontend systems",
-    ],
-    formNote:
-      "EmailJS still powers the form. Add the public variables in production and the contact flow is ready to send.",
-    email: "hello@yourstudio.dev",
+    title: "Let's talk.",
+    description: "I'm available immediately for frontend and product engineering roles. I work remotely or with teams in Mumbai, especially on SaaS, dashboards and AI products.",
+    personal: "Outside work, I'm usually following Formula 1, watching Barcelona or looking for the next house music gig.",
+    formNote: "Tell me about the role or the workflow you want to improve.",
+    email: "tdev.js@gmail.com",
   },
   socialLinks: [
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/your-name",
-      icon: "linkedin",
-    },
-    {
-      label: "GitHub",
-      href: "https://github.com/your-handle",
-      icon: "github",
-    },
-    {
-      label: "X",
-      href: "https://x.com/your-handle",
-      icon: "x",
-    },
-    {
-      label: "Email",
-      href: "mailto:hello@yourstudio.dev",
-      icon: "mail",
-    },
+    { label: "GitHub", href: "https://github.com/tarang369" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/tdev" },
+    { label: "X", href: "https://x.com/Tdevjs" },
   ],
 };

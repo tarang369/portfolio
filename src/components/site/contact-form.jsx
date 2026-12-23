@@ -11,7 +11,7 @@ const initialForm = {
   message: "",
 };
 
-export default function ContactForm({ contactEmail }) {
+export default function ContactForm({ contactEmail, note }) {
   const [form, setForm] = useState(initialForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState({
@@ -39,7 +39,7 @@ export default function ContactForm({ contactEmail }) {
     if (!isConfigured) {
       setStatus({
         tone: "warning",
-        message: `EmailJS is not configured yet. Reach me directly at ${contactEmail}.`,
+        message: `The form is offline. Reach me directly at ${contactEmail}.`,
       });
       return;
     }
@@ -128,9 +128,9 @@ export default function ContactForm({ contactEmail }) {
         <textarea
           name="message"
           onChange={handleChange}
-          placeholder="Tell me what needs clarity, speed, or stronger execution."
+          placeholder="The problem, the team, and what you want to change"
           required
-          rows="6"
+          rows="4"
           value={form.message}
         />
       </label>
@@ -148,7 +148,7 @@ export default function ContactForm({ contactEmail }) {
           aria-live="polite"
           className={`form-status ${status.message ? `form-status--${status.tone}` : ""}`}
         >
-          {status.message || "Best for new products, premium redesigns, and fast-moving teams."}
+          {status.message || (isConfigured ? note : "Form offline. Please email me directly.")}
         </p>
       </div>
     </form>

@@ -15,11 +15,11 @@ const bodyFont = Manrope({
 export const metadata = {
   title: "Tarang Jain | Product Engineer",
   description:
-    "A cinematic Next.js portfolio for a product engineer focused on business-first product execution, premium interfaces, and high-clarity delivery.",
+    "Tarang Jain is a Mumbai-based product engineer building configurable SaaS workflows, dashboards and mobile apps with React, Next.js and TypeScript.",
 };
 
 export const viewport = {
-  themeColor: "#081018",
+  themeColor: "#030303",
 };
 
 export default function RootLayout({ children }) {

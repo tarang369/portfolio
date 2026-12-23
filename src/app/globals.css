@@ -28,14 +28,15 @@ a:hover { color: var(--ice); }
 a svg { width: 1.35em; height: 1.35em; flex-shrink: 0; }
 main { overflow: clip; isolation: isolate; }
 main::before {
+  --grid-size: calc(52px * 2 * 2 / 3);
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: -1;
   background:
-    linear-gradient(#a1d0dc12 1px, transparent 1px) 0 0 / 52px 52px,
-    linear-gradient(90deg, #a1d0dc12 1px, transparent 1px) 0 0 / 52px 52px,
+    linear-gradient(#a1d0dc14 1.5px, transparent 1.5px) 0 0 / var(--grid-size) var(--grid-size),
+    linear-gradient(90deg, #a1d0dc14 1.5px, transparent 1.5px) 0 0 / var(--grid-size) var(--grid-size),
     radial-gradient(ellipse 47% 63% at 78% 48%, #112328, transparent);
   mask-image: linear-gradient(90deg, #0003, #0006 40%, #000 80%);
 }
@@ -233,7 +234,8 @@ h1 {
 .statement .words { max-width: 48%; }
 .statement h2 { font-size: min(10vw, 16svh); max-width: 12ch; }
 #capabilities { background: #0b0c0da8; padding: calc(var(--header) + 4svh) var(--pad) 12svh; }
-#capabilities h2 { white-space: nowrap; margin: .28em 0 .54em; line-height: .9; }
+.toolkit-intro { display: flex; align-items: center; justify-content: space-between; gap: 3vw; margin: 3svh 0 6svh; }
+#capabilities h2 { white-space: nowrap; line-height: .9; }
 dl, dd { margin: 0; }
 .tool-row { display: grid; grid-template-columns: 24% 1fr; border: 1px solid #ffffff21; }
 .tool-row + .tool-row { border-top: none; }
@@ -264,14 +266,17 @@ dl, dd { margin: 0; }
 }
 .horizontal .project { flex: 0 0 97%; aspect-ratio: auto; }
 .project img { object-fit: cover; z-index: -2; transition: transform .75s cubic-bezier(.2,.6,.2,1); }
-.project[data-project="Punctualiti"] { background: radial-gradient(ellipse at 75% 30%, #407d85, #122d3b 68%, #0b171f); }
-.project[data-project="Punctualiti"] img { object-fit: contain; object-position: 88% 50%; scale: .94; }
+.project[data-project="Punctualiti"] img { scale: 1.11; object-position: center top; }
 .project[data-project="ZebPay"] { background: #191e38; }
-.project[data-project="ZebPay"] img { scale: 1.92; transform-origin: 72% 47%; }
-.project[data-project="ProApp"] { background: radial-gradient(ellipse at 70% 30%, #844855, #2c192d 80%); }
-.project[data-project="ProApp"] img { scale: 1.42; transform-origin: 30% 50%; object-fit: contain; }
-.project[data-project="ClaimSlate"] { background: #403c2b; }
-.project[data-project="ClaimSlate"] img { scale: 1.48; transform-origin: 48% 55%; }
+.project[data-project="ZebPay"] img, .project[data-project="ClaimSlate"] img { object-position: center top; }
+.project[data-project="ProApp"] { background: #0b0c0d; container-type: size; }
+/* The original artwork has a second headline on the left. Keep the two phones in frame. */
+.project[data-project="ProApp"] img {
+  object-position: right center;
+  mask-image: linear-gradient(90deg, transparent min(47%, 100% - 101cqh), black min(53%, 100% - 90cqh));
+}
+.project[data-project="ProApp"]::after { background: linear-gradient(25deg, #070708b3, transparent 60%); }
+.project[data-project="ClaimSlate"] { background: #15161a; }
 .project::after {
   content: "";
   position: absolute;
@@ -389,7 +394,9 @@ figcaption a { gap: 3px; }
   gap: 8svh 8%;
   align-items: center;
 }
-.closing h2 { font-size: 8.75vw; margin: 32px 0; }
+.closing h2 { font-size: min(9.5vw, 17svh); line-height: .9; margin: 32px 0 0; }
+.closing h2 span { display: block; }
+.closing h2 span + span { color: var(--ice); }
 .contact-links { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 22px; font-weight: 650; }
 .contact-form { display: grid; gap: 26px; grid-template-columns: 1fr 1fr; }
 .contact-field { display: grid; gap: 4px; min-width: 0; }
@@ -413,7 +420,7 @@ footer a:last-child svg { transform: rotate(180deg); }
   header { background: #030303f5; }
   .manifesto > div { display: grid; font-size: 16vw; gap: 0; }
   .manifesto p { max-width: 31ch; }
-  main::before { background-size: 36px 36px, 36px 36px, auto; }
+  main::before { --grid-size: 48px; }
   .index-heading { padding: 8vw 0; }
   .ribbon { font-size: 26vw; }
   .menu { display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; margin-right: -8px; }
@@ -481,6 +488,7 @@ footer a:last-child svg { transform: rotate(180deg); }
   .tools { font-size: 11px; letter-spacing: .06em; }
   .proof { grid-template-columns: 1fr; gap: 3svh; }
   .proof h2 { font-size: min(15vw, 10svh); }
+  .toolkit-intro { align-items: flex-start; flex-direction: column; gap: 20px; margin-bottom: 4svh; }
   .tool-row { grid-template-columns: 1fr; padding: 22px 0; gap: 12px; border-inline: none; }
   .tool-row > * { padding: 0; }
   .tool-row dd { border: 0; font-size: 15px; }
@@ -489,14 +497,16 @@ footer a:last-child svg { transform: rotate(180deg); }
   .showcase .chapter-label { gap: 10px; font-size: 10px; letter-spacing: .03em; }
   .project { aspect-ratio: 3/4; }
   .horizontal .project { flex-basis: 98%; }
-  .project img { object-fit: contain; object-position: center 38%; }
-  .project[data-project="Punctualiti"] img { object-position: center 36%; scale: 1.06; }
-  .project[data-project="ZebPay"] img { scale: 2.5; transform-origin: 76% 42%; }
-  .project[data-project="ProApp"] img { scale: 2.1; transform-origin: 53% 54%; }
+  .project[data-project="Punctualiti"] img { object-position: 31% center; scale: 1.16; transform-origin: center; }
+  .project[data-project="ZebPay"] img { object-position: 74% center; }
+  .project[data-project="ProApp"] img {
+    object-position: 77% center;
+    mask-image: linear-gradient(90deg, transparent min(47%, 77% - 57cqh), black min(53%, 77% - 46cqh));
+  }
   .project[data-project="SocialStar"] { background: #fff; }
-  .project[data-project="SocialStar"] img { scale: 1.45; }
-  .project[data-project="ClaimSlate"] img { scale: 2; transform-origin: 45% 48%; }
-  .project::after { background: linear-gradient(to top, #020203fa, #020203c9 26%, transparent 65%); }
+  .project[data-project="SocialStar"] img { object-fit: contain; object-position: center 38%; scale: 1.45; }
+  .project[data-project="ClaimSlate"] img { object-position: left center; }
+  .project::after, .project[data-project="ProApp"]::after { background: linear-gradient(to top, #020203fa, #020203d9 26%, transparent 65%); }
   .project-copy { left: 7%; bottom: 6%; font-size: 14px; max-width: 79%; }
   .project strong { font-size: 13vw; }
   .project .micro { font-size: 13px; }

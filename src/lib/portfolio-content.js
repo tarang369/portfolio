@@ -25,7 +25,7 @@ export const portfolioContent = {
   storyChapters: [
     {
       headline: "Clear design",
-      body: "I start with what someone needs to do. I map the steps, cut the detours and make the next action obvious.",
+      body: "Good design gives people confidence. I use hierarchy, plain language and motion to show what matters, what just changed and what happens next.",
     },
     {
       headline: "Solid engineering",
@@ -36,6 +36,7 @@ export const portfolioContent = {
       body: "I work with the team to define what success looks like, ship the smallest useful version and use real feedback to decide what comes next.",
     },
   ],
+  toolkitNote: "I use AI to prototype and compare ideas quickly. I make the calls on design, architecture and what ships.",
   toolkit: [
     { label: "Frontend", tools: ["React", "Next.js", "Vue.js", "React Native", "TypeScript", "JavaScript"] },
     { label: "UI & state", tools: ["Tailwind CSS", "shadcn/ui", "Emotion", "Redux"] },
@@ -90,7 +91,7 @@ export const portfolioContent = {
     },
     {
       title: "ProApp",
-      poster: "/proapp.png",
+      poster: "/proapp-courses.png",
       subhead: "Mobile design academy",
       caption: "Interactive stories for learning design on the go.",
       category: "Mobile learning / EdTech",
@@ -109,7 +110,7 @@ export const portfolioContent = {
     },
     {
       title: "ZebPay",
-      poster: "/zebpay.png",
+      poster: "/zebpay.jpg",
       subhead: "Trading dashboard",
       caption: "Live prices and charts that stay readable on a phone.",
       category: "Fintech / Cryptocurrency",
@@ -140,7 +141,7 @@ export const portfolioContent = {
     },
     {
       title: "ClaimSlate",
-      poster: "/claimslate.png",
+      poster: "/claimslate-dashboard.png",
       subhead: "Litigation funding",
       caption: "A guided path from describing a case to submitting evidence.",
       category: "Litigation funding / Australia",
@@ -244,7 +245,7 @@ export const portfolioContent = {
   },
   testimonials: [
     { quote: "As a Product designer, I have high expectations when it comes to translating designs into pixel-perfect, seamless user experiences, and Tarang consistently exceeds them.", name: "Yuvraj Thakur", role: "Product Manager", source: "LinkedIn" },
-    { quote: "Tarang created this dashboard in the most efficient way, which looked great both on the web and mobile…", name: "Abdullah S.", role: "Dashboard client", source: "Upwork" },
+    { quote: "Tarang created this dashboard in the most efficient way, which looked great both on the web and mobile…", name: "Abdullah S.", role: "Upwork client", source: "Upwork" },
     { quote: "During his tenure in Sapio he worked on multiple projects with very strict deadlines but he performed extremely well even under pressure.", name: "Poonam Dhoot", role: "Manager / Data Engineer", source: "LinkedIn" },
     { quote: "I have worked with Tarang Jain, he is amazing developer pays attention to detail, very hard working and good team player.", name: "Kritika Mehta", role: "Product Designer", source: "LinkedIn" },
     { quote: "During my tenure of working with him at Sapio, he helped me understand a lot of things and grow as a developer and I can vouch that he is a nice and competent person to work with.", name: "Sakshi Ranka", role: "Front-end Developer", source: "LinkedIn" },
@@ -252,7 +253,6 @@ export const portfolioContent = {
   ],
   connect: {
     title: "Let's build something.",
-    description: "Have a problem to solve or a role in mind? Tell me what you're working on and where you need a hand.",
     formNote: "I'll reply to the email you provide.",
     email: "tdev.js@gmail.com",
   },

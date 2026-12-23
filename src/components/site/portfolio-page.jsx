@@ -203,7 +203,10 @@ function Toolkit() {
   return (
     <section id="capabilities" aria-labelledby="toolkit-title">
       <div className="micro">03 / Stack</div>
-      <h2 id="toolkit-title">My toolkit</h2>
+      <div className="toolkit-intro">
+        <h2 id="toolkit-title">My toolkit</h2>
+        <p>{content.toolkitNote}</p>
+      </div>
       <dl>
         {toolkit.map(({ label, tools }) => (
           <div className="tool-row" key={label}>
@@ -357,8 +360,9 @@ function Connect() {
     <section id="connect">
       <div className="closing">
         <div className="availability micro"><i /> {site.availability}</div>
-        <h2>{connect.title}</h2>
-        <p>{connect.description}</p>
+        <h2 aria-label={connect.title}>
+          {connect.title.split(" ").map((word) => <span key={word}>{word}</span>)}
+        </h2>
       </div>
       <div>
         <ContactForm contactEmail={email} note={connect.formNote} />

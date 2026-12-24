@@ -6,7 +6,7 @@ import Image from "next/image";
 import { motion, MotionConfig } from "framer-motion";
 import { portfolioContent as content } from "@/lib/portfolio-content";
 import ContactForm from "./contact-form";
-import { ArrowDownIcon, ArrowUpRightIcon, ChatIcon } from "./icons";
+import { ArrowDownIcon, ArrowUpRightIcon, ChatIcon, LocationIcon } from "./icons";
 import useFilm from "./use-film";
 
 const HeroCanvas = dynamic(() => import("./hero-canvas"), { ssr: false });
@@ -158,7 +158,7 @@ function LocalTime() {
 
   return (
     <span className="local-time">
-      {site.location}
+      <span className="location"><LocationIcon />{site.location}</span>
       {time && <time dateTime={time}>{time} IST</time>}
     </span>
   );
@@ -209,7 +209,7 @@ function Hero() {
         <DialogActions />
         <article>
           <div>
-            <div className="micro">{site.role} / {site.location}</div>
+            <div className="micro">{site.role} / <span className="location"><LocationIcon />{site.location}</span></div>
             <h2 id="about-title"><HighlightFirst text={site.name} /></h2>
             {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
@@ -365,7 +365,7 @@ function Work() {
 function Proof() {
   return (
     <Chapter id="proof" count={experienceItems.length}>
-      {experienceItems.map(({ period, company, role, summary, products }) => (
+      {experienceItems.map(({ period, company, role, summary, products, productLayout }) => (
         <article className="frame proof" key={period}>
           <div className="words">
             <div className="period">{period}</div>
@@ -375,9 +375,9 @@ function Proof() {
           <div className="contributions">
             <p>{summary}</p>
             {products && (
-              <div className="products">
+              <div className="products" data-layout={productLayout}>
                 {products.map(([name, category]) => (
-                  <span key={name}><strong>{name}</strong> / {category}</span>
+                  <span key={name}><strong>{name}</strong> {productLayout === "inline" ? "-" : "/"} {category}</span>
                 ))}
               </div>
             )}
@@ -394,9 +394,9 @@ function Recommendations() {
       <div className="chapter-label micro"><span>05 / Testimonials</span></div>
       <h2 id="quotes-title">What they say</h2>
       <div className="quotes">
-        {testimonials.map(({ quote, name, role, photo }) => (
+        {testimonials.map(({ quote, summary, name, role, photo }) => (
           <figure key={name}>
-            <blockquote>&ldquo;{quote}&rdquo;</blockquote>
+            <blockquote>&ldquo;{quote ?? summary}&rdquo;</blockquote>
             <figcaption>
               {photo ? <Image className="avatar" src={photo} alt="" width={40} height={40} /> : (
                 <span className="avatar" aria-hidden="true">{name.split(" ").map(part => part[0]).join("")}</span>
@@ -406,6 +406,7 @@ function Recommendations() {
           </figure>
         ))}
       </div>
+      <p className="testimonial-signoff"><mark>{content.testimonialSignoff}</mark></p>
     </section>
   );
 }
@@ -416,7 +417,9 @@ function Connect() {
       <div className="closing">
         <div className="availability micro"><i /> {site.availability}</div>
         <h2 aria-label={connect.title}>
-          {connect.title.split(" ").map((word) => <span key={word}>{word}</span>)}
+          {connect.title.split(" ").map((word, index) => (
+            <span key={word}>{index === 0 ? word : <mark>{word}</mark>}</span>
+          ))}
         </h2>
       </div>
       <div>

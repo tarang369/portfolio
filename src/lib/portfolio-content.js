@@ -209,7 +209,6 @@ export const portfolioContent = {
       period: "Dec 2025 - Present",
       role: "Product Engineer",
       company: "Freelance",
-      productLayout: "inline",
       summary: "I gave a retailer control over product updates and made it easy for customers to ask about an item without typing out its details.",
       products: [["Product catalog", "automation"], ["Marketing dashboard", "Reporting"]],
     },

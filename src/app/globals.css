@@ -387,11 +387,7 @@ html:has(.reader[open]) { overflow: hidden; }
 .proof h2 { font-size: min(8.4vw, 14svh); }
 .products { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--silver); margin-top: 1.5em; font-size: clamp(14px, 1vw, 18px); }
 .products strong { color: var(--ice); background: linear-gradient(transparent 60%, #38e3eb24 60% 92%, transparent 92%); }
-.products[data-layout="inline"] { gap: 6px 1.2em; font-weight: 700; font-size: clamp(13px, .94vw, 18px); }
-.proof:has(.products[data-layout="inline"]) .micro { color: #fff; }
-@media (min-width: 801px) {
-  .proof:has(.products[data-layout="inline"]) { grid-template-columns: 39% 56%; gap: 5%; }
-}
+.proof .current-role { color: #fff; }
 .recommendations { padding: calc(var(--header) + 3svh) var(--pad) 9svh; }
 .recommendations h2 { margin-top: .35em; }
 .quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 7svh; gap: 8svh 5vw; }

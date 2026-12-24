@@ -365,17 +365,17 @@ function Work() {
 function Proof() {
   return (
     <Chapter id="proof" count={experienceItems.length}>
-      {experienceItems.map(({ period, company, role, summary, products, productLayout }) => (
+      {experienceItems.map(({ period, company, role, summary, products }) => (
         <article className="frame proof" key={period}>
           <div className="words">
             <div className="period">{period}</div>
-            <div className="micro">{role}</div>
+            <div className={role === site.role ? "micro current-role" : "micro"}>{role}</div>
             <h2>{company}</h2>
           </div>
           <div className="contributions">
             <p>{summary}</p>
             {products && (
-              <div className="products" data-layout={productLayout}>
+              <div className="products">
                 {products.map(([name, category]) => (
                   <span key={name}><strong>{name}</strong> / {category}</span>
                 ))}

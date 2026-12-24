@@ -211,7 +211,7 @@ export const portfolioContent = {
       company: "Freelance",
       productLayout: "inline",
       summary: "I gave a retailer control over product updates and made it easy for customers to ask about an item without typing out its details.",
-      products: [["Product catalog", "WhatsApp automation"], ["Marketing dashboard", "Reporting"]],
+      products: [["Product catalog", "automation"], ["Marketing dashboard", "Reporting"]],
     },
     {
       period: "Sep 2024 - Nov 2025",

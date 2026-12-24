@@ -377,7 +377,7 @@ function Proof() {
             {products && (
               <div className="products" data-layout={productLayout}>
                 {products.map(([name, category]) => (
-                  <span key={name}><strong>{name}</strong> {productLayout === "inline" ? "-" : "/"} {category}</span>
+                  <span key={name}><strong>{name}</strong> / {category}</span>
                 ))}
               </div>
             )}
